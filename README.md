@@ -79,30 +79,6 @@ Personalizá colores con variables CSS (`--mdl-primary`, `--mdl-accent`, …). V
 
 ## Desarrollo
 
-```
-src/       Fuentes (editá acá)
-dist/      Compilado (npm run build)
-docs/      Sitio de GitHub Pages (docs/dist se genera en el build)
-```
-
-```bash
-npm install
-npm run build   # genera dist/ y copia a docs/dist/
-npm run serve   # sirve docs/ en http://localhost:8080
-```
-
-### Publicar
-
-```bash
-npm version patch   # o minor / major
-npm publish         # corre el build automáticamente (prepublishOnly)
-git push --follow-tags
-```
-
-### GitHub Pages
-
-En GitHub → **Settings → Pages** → *Deploy from a branch* → `main` / `/docs`.
-
 ## Licencia
 
 [Apache-2.0](LICENSE)

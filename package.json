@@ -1,0 +1,66 @@
+{
+  "name": "@seip/bootstrap-material",
+  "version": "1.0.0",
+  "description": "Material Design theme layer for Bootstrap 5.3: ripple, elevations, FAB, floating-label text fields, chips, snackbar and light/dark mode. Pure CSS + tiny vanilla JS.",
+  "keywords": [
+    "bootstrap",
+    "bootstrap5",
+    "bootstrap-theme",
+    "material",
+    "material-design",
+    "mdl",
+    "css",
+    "theme",
+    "ripple",
+    "dark-mode"
+  ],
+  "homepage": "https://seip25.github.io/bootstrap-material/",
+  "bugs": {
+    "url": "https://github.com/seip25/bootstrap-material/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/seip25/bootstrap-material.git"
+  },
+  "license": "Apache-2.0",
+  "author": "Andres Paiva",
+  "style": "dist/mdl-bootstrap.css",
+  "main": "dist/mdl-bootstrap.js",
+  "unpkg": "dist/mdl-bootstrap.min.js",
+  "jsdelivr": "dist/mdl-bootstrap.min.js",
+  "exports": {
+    ".": "./dist/mdl-bootstrap.js",
+    "./css": "./dist/mdl-bootstrap.css",
+    "./css/min": "./dist/mdl-bootstrap.min.css",
+    "./dist/*": "./dist/*",
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": [
+    "*.css",
+    "dist/mdl-bootstrap.js",
+    "dist/mdl-bootstrap.min.js",
+    "src/mdl-bootstrap.js"
+  ],
+  "files": [
+    "dist",
+    "src",
+    "LICENSE",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "bootstrap": "^5.3.0"
+  },
+  "devDependencies": {
+    "clean-css": "^5.3.3",
+    "terser": "^5.36.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepublishOnly": "npm run build",
+    "serve": "npx --yes http-server docs -p 8080 -c-1"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

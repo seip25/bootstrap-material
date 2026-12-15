@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Starter — Bootstrap Material</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- En tu proyecto: https://cdn.jsdelivr.net/npm/@seip/bootstrap-material@1/dist/mdl-bootstrap.min.css -->
+  <link href="../dist/mdl-bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+  <header class="mdl-appbar">
+    <nav class="navbar navbar-dark">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="./">
+          <span class="material-icons" aria-hidden="true">arrow_back</span> Mi app
+        </a>
+        <button type="button" class="btn btn-icon btn-icon-light text-white" id="toggle-dark" aria-label="Cambiar modo claro / oscuro">
+          <span class="material-icons" aria-hidden="true">dark_mode</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container py-4">
+    <div class="row g-4">
+      <div class="col-md-8">
+        <div class="card">
+          <div class="card-body">
+            <h1 class="h4">Hola, Material</h1>
+            <p>Esta es la plantilla mínima: Bootstrap 5.3 + Bootstrap Material. Todo lo demás es Bootstrap normal.</p>
+            <button class="btn btn-primary" onclick="MDL.showSnackbar({ message: '¡Funciona!' })">Probar snackbar</button>
+            <button class="btn btn-flat btn-flat-accent">Flat</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card">
+          <div class="card-body">
+            <div class="mdl-textfield">
+              <input type="text" class="form-control" id="nombre" placeholder=" ">
+              <label for="nombre" class="mdl-label">Tu nombre</label>
+              <span class="mdl-bar" aria-hidden="true"></span>
+            </div>
+            <div class="form-check form-switch">
+              <input class="form-check-input" type="checkbox" role="switch" id="notif" checked>
+              <label class="form-check-label" for="notif">Notificaciones</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <button class="btn btn-accent btn-fab position-fixed bottom-0 end-0 m-4" aria-label="Agregar">
+    <span class="material-icons" aria-hidden="true">add</span>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- En tu proyecto: https://cdn.jsdelivr.net/npm/@seip/bootstrap-material@1/dist/mdl-bootstrap.min.js -->
+  <script src="../dist/mdl-bootstrap.min.js"></script>
+  <script>
+    document.getElementById('toggle-dark').addEventListener('click', () => {
+      MDL.setColorScheme(MDL.getColorScheme() === 'dark' ? 'light' : 'dark');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard — Bootstrap Material</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../dist/mdl-bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+  <header class="mdl-appbar sticky-top">
+    <nav class="navbar navbar-dark py-2">
+      <div class="container-fluid">
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn btn-icon btn-icon-light text-white" type="button" data-bs-toggle="offcanvas" data-bs-target="#drawer" aria-controls="drawer" aria-label="Abrir menú">
+            <span class="material-icons" aria-hidden="true">menu</span>
+          </button>
+          <span class="navbar-brand mb-0">Dashboard</span>
+        </div>
+        <div class="d-flex align-items-center gap-1">
+          <span class="mdl-badge-wrap">
+            <button class="btn btn-icon btn-icon-light text-white" type="button" aria-label="Notificaciones, 3 nuevas">
+              <span class="material-icons" aria-hidden="true">notifications</span>
+            </button>
+            <span class="mdl-badge-dot" aria-hidden="true">3</span>
+          </span>
+          <button class="btn btn-icon btn-icon-light text-white" type="button" id="toggle-dark" aria-label="Cambiar modo claro / oscuro">
+            <span class="material-icons" aria-hidden="true">dark_mode</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <nav class="mdl-appbar-tabs" aria-label="Secciones">
+      <div class="container-fluid">
+        <div class="nav flex-nowrap">
+          <a class="nav-link active" href="#">Resumen</a>
+          <a class="nav-link" href="#">Ventas</a>
+          <a class="nav-link" href="#">Clientes</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <div class="offcanvas offcanvas-start mdl-drawer" tabindex="-1" id="drawer" aria-labelledby="drawerLabel">
+    <div class="offcanvas-header">
+      <h2 class="offcanvas-title fs-5 fw-medium mb-0" id="drawerLabel">Mi empresa</h2>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+    </div>
+    <div class="offcanvas-body p-0">
+      <div class="list-group list-group-flush py-2">
+        <a href="#" class="list-group-item active"><span class="material-icons" aria-hidden="true">dashboard</span> Resumen</a>
+        <a href="#" class="list-group-item"><span class="material-icons" aria-hidden="true">shopping_cart</span> Ventas</a>
+        <a href="#" class="list-group-item"><span class="material-icons" aria-hidden="true">people</span> Clientes</a>
+        <a href="./" class="list-group-item"><span class="material-icons" aria-hidden="true">arrow_back</span> Volver a ejemplos</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="container-fluid py-4">
+    <div class="row g-4 mb-4">
+      <div class="col-sm-6 col-xl-3">
+        <div class="card h-100"><div class="card-body">
+          <div class="text-secondary small">Ventas hoy</div>
+          <div class="fs-3 fw-light">$12.480</div>
+          <div class="small text-success">+8,2% vs ayer</div>
+        </div></div>
+      </div>
+      <div class="col-sm-6 col-xl-3">
+        <div class="card h-100"><div class="card-body">
+          <div class="text-secondary small">Pedidos</div>
+          <div class="fs-3 fw-light">184</div>
+          <div class="progress mdl-progress mt-2" role="progressbar" aria-label="Objetivo de pedidos" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width: 72%"></div></div>
+        </div></div>
+      </div>
+      <div class="col-sm-6 col-xl-3">
+        <div class="card h-100"><div class="card-body">
+          <div class="text-secondary small">Clientes nuevos</div>
+          <div class="fs-3 fw-light">37</div>
+          <div class="d-flex flex-wrap gap-1 mt-1">
+            <span class="mdl-chip mdl-chip-has-contact"><span class="mdl-chip-contact" aria-hidden="true">A</span>Ana</span>
+            <span class="mdl-chip mdl-chip-has-contact"><span class="mdl-chip-contact bg-accent" aria-hidden="true">L</span>Luis</span>
+          </div>
+        </div></div>
+      </div>
+      <div class="col-sm-6 col-xl-3">
+        <div class="card h-100"><div class="card-body">
+          <div class="text-secondary small">Sincronizando</div>
+          <div class="fs-3 fw-light">…</div>
+          <div class="progress mdl-progress mdl-progress-accent mdl-progress-indeterminate mt-2" role="progressbar" aria-label="Sincronizando"><div class="progress-bar"></div></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="mdl-table-card">
+      <div class="table-responsive">
+        <table class="table mdl-table align-middle mb-0">
+          <caption class="visually-hidden">Últimos pedidos</caption>
+          <thead>
+            <tr>
+              <th scope="col" style="width:48px"><input class="form-check-input" type="checkbox" data-mdl-select-all aria-label="Seleccionar todos"></th>
+              <th scope="col">Pedido</th>
+              <th scope="col">Cliente</th>
+              <th scope="col">Estado</th>
+              <th scope="col" class="text-end">Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><input class="form-check-input" type="checkbox" aria-label="Seleccionar #1024"></td><td>#1024</td><td>Ana Gómez</td><td><span class="badge bg-primary fw-normal">Pagado</span></td><td class="text-end">$320,00</td></tr>
+            <tr><td><input class="form-check-input" type="checkbox" aria-label="Seleccionar #1023"></td><td>#1023</td><td>Luis Pérez</td><td><span class="badge bg-accent fw-normal">Pendiente</span></td><td class="text-end">$89,90</td></tr>
+            <tr><td><input class="form-check-input" type="checkbox" aria-label="Seleccionar #1022"></td><td>#1022</td><td>María Ruiz</td><td><span class="badge bg-primary fw-normal">Pagado</span></td><td class="text-end">$1.240,00</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <button class="btn btn-accent btn-fab position-fixed bottom-0 end-0 m-4" aria-label="Nuevo pedido" onclick="MDL.showSnackbar({ message: 'Nuevo pedido creado', actionText: 'Deshacer' })">
+    <span class="material-icons" aria-hidden="true">add</span>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../dist/mdl-bootstrap.min.js"></script>
+  <script>
+    document.getElementById('toggle-dark').addEventListener('click', () => {
+      MDL.setColorScheme(MDL.getColorScheme() === 'dark' ? 'light' : 'dark');
+    });
+  </script>
+</body>
+</html>

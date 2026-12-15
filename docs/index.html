@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Bootstrap Material: capa de tema Material Design para Bootstrap 5.3. Instalación por CDN, npm o descarga.">
+  <title>Bootstrap Material — Material Design para Bootstrap 5.3</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="./dist/mdl-bootstrap.min.css" rel="stylesheet">
+  <link href="./assets/docs.css" rel="stylesheet">
+</head>
+<body>
+  <header class="mdl-appbar sticky-top">
+    <nav class="navbar navbar-expand-md navbar-dark py-2" aria-label="Principal">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="./">
+          <span class="material-icons" aria-hidden="true">layers</span>
+          Bootstrap Material
+        </a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#docsNav" aria-controls="docsNav" aria-expanded="false" aria-label="Abrir navegación">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="docsNav">
+          <div class="navbar-nav ms-auto align-items-md-center">
+            <a class="nav-link" href="#instalacion">Instalación</a>
+            <a class="nav-link" href="#uso">Uso</a>
+            <a class="nav-link" href="./components.html">Componentes</a>
+            <a class="nav-link" href="./examples/">Ejemplos</a>
+            <a class="nav-link" href="https://github.com/seip25/bootstrap-material">GitHub</a>
+            <button type="button" id="docs-theme-toggle" class="btn btn-icon btn-icon-light text-white" aria-pressed="false" aria-label="Cambiar modo claro / oscuro">
+              <span class="material-icons" aria-hidden="true">dark_mode</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="docs-hero">
+      <div class="container">
+        <h1 class="display-5 fw-light mb-3">Material Design para Bootstrap 5.3</h1>
+        <p class="lead mb-4" style="max-width: 46rem;">
+          Una capa de tema liviana (CSS puro + un poco de JS vanilla) que le da a Bootstrap la estética de Material Design:
+          ripple, elevaciones, FAB, text fields con etiqueta flotante, chips, snackbar y modo oscuro.
+          Seguís usando Bootstrap igual que siempre.
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+          <a href="#instalacion" class="btn btn-accent">Empezar</a>
+          <a href="./components.html" class="btn btn-light">Ver componentes</a>
+          <a href="https://www.npmjs.com/package/@seip/bootstrap-material" class="btn btn-flat text-white">npm</a>
+        </div>
+        <p class="small mt-4 mb-0 opacity-75"><span data-version>v1.0.0</span> ·Bootstrap 5.3 · Apache-2.0 · ~26 KB CSS / ~3 KB JS minificados</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <section class="docs-section">
+        <div class="row g-4 text-center">
+          <div class="col-6 col-lg-3 docs-feature">
+            <span class="material-icons" aria-hidden="true">extension</span>
+            <h3 class="h6 mt-2">100% Bootstrap</h3>
+            <p class="small text-secondary mb-0">Grilla, utilidades y JS de Bootstrap sin cambios.</p>
+          </div>
+          <div class="col-6 col-lg-3 docs-feature">
+            <span class="material-icons" aria-hidden="true">touch_app</span>
+            <h3 class="h6 mt-2">Ripple y FAB</h3>
+            <p class="small text-secondary mb-0">Efecto ripple automático en todos los <code>.btn</code>.</p>
+          </div>
+          <div class="col-6 col-lg-3 docs-feature">
+            <span class="material-icons" aria-hidden="true">dark_mode</span>
+            <h3 class="h6 mt-2">Claro / Oscuro</h3>
+            <p class="small text-secondary mb-0">Con <code>data-bs-theme</code>, incluido <code>auto</code>.</p>
+          </div>
+          <div class="col-6 col-lg-3 docs-feature">
+            <span class="material-icons" aria-hidden="true">palette</span>
+            <h3 class="h6 mt-2">Variables CSS</h3>
+            <p class="small text-secondary mb-0">Cambiá primary y accent con custom properties.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= INSTALACIÓN ================= -->
+      <section id="instalacion" class="docs-section">
+        <h2>Instalación</h2>
+        <p class="docs-sub">
+          Bootstrap Material va <strong>después</strong> de Bootstrap 5.3. Elegí cómo cargarlo: CDN, npm o descarga directa.
+        </p>
+
+        <h3 class="h5 mt-4">1. CDN (jsDelivr)</h3>
+        <p>Pegá esto en el <code>&lt;head&gt;</code>:</p>
+        <div class="docs-code"><pre>&lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"&gt;
+&lt;link href="https://cdn.jsdelivr.net/npm/@seip/bootstrap-material@1.0.0/dist/mdl-bootstrap.min.css" rel="stylesheet"&gt;</pre></div>
+        <p>Y esto antes de cerrar <code>&lt;/body&gt;</code>:</p>
+        <div class="docs-code"><pre>&lt;script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"&gt;&lt;/script&gt;
+&lt;script src="https://cdn.jsdelivr.net/npm/@seip/bootstrap-material@1.0.0/dist/mdl-bootstrap.min.js"&gt;&lt;/script&gt;</pre></div>
+        <p class="small text-secondary">
+          Usá <code>@1</code> en lugar de <code>@1.0.0</code> para recibir siempre la última 1.x.
+          También funciona con unpkg: <code>https://unpkg.com/@seip/bootstrap-material@1.0.0/dist/mdl-bootstrap.min.css</code>
+        </p>
+
+        <h3 class="h5 mt-4">2. npm</h3>
+        <div class="docs-code"><pre>npm install bootstrap @seip/bootstrap-material</pre></div>
+        <p>Con un bundler (Vite, Webpack, etc.):</p>
+        <div class="docs-code"><pre>import 'bootstrap/dist/css/bootstrap.min.css';
+import '@seip/bootstrap-material/dist/mdl-bootstrap.min.css';
+import 'bootstrap';                       // JS de Bootstrap (o bootstrap.bundle)
+import '@seip/bootstrap-material';        // ripple, chips, snackbar → window.MDL</pre></div>
+
+        <h3 class="h5 mt-4">3. Descarga</h3>
+        <p>Descargá los archivos compilados y servilos desde tu proyecto:</p>
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          <a class="btn btn-primary" href="./dist/mdl-bootstrap.min.css" download>
+            <span class="material-icons align-middle fs-6 me-1" aria-hidden="true">download</span>mdl-bootstrap.min.css
+          </a>
+          <a class="btn btn-primary" href="./dist/mdl-bootstrap.min.js" download>
+            <span class="material-icons align-middle fs-6 me-1" aria-hidden="true">download</span>mdl-bootstrap.min.js
+          </a>
+          <a class="btn btn-flat btn-flat-primary" href="./dist/mdl-bootstrap.css" download>mdl-bootstrap.css</a>
+          <a class="btn btn-flat btn-flat-primary" href="./dist/mdl-bootstrap.js" download>mdl-bootstrap.js</a>
+          <a class="btn btn-flat btn-flat-primary" href="https://github.com/seip25/bootstrap-material/archive/refs/heads/main.zip">Código fuente (.zip)</a>
+        </div>
+        <div class="docs-code"><pre>&lt;link href="css/bootstrap.min.css" rel="stylesheet"&gt;
+&lt;link href="css/mdl-bootstrap.min.css" rel="stylesheet"&gt;
+...
+&lt;script src="js/bootstrap.bundle.min.js"&gt;&lt;/script&gt;
+&lt;script src="js/mdl-bootstrap.min.js"&gt;&lt;/script&gt;</pre></div>
+
+        <h3 class="h5 mt-4">Fuentes recomendadas</h3>
+        <p>Material usa Roboto y Material Icons (opcional, pero recomendado):</p>
+        <div class="docs-code"><pre>&lt;link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&amp;display=swap" rel="stylesheet"&gt;
+&lt;link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"&gt;</pre></div>
+      </section>
+
+      <!-- ================= PLANTILLA ================= -->
+      <section id="uso" class="docs-section">
+        <h2>Plantilla inicial</h2>
+        <p class="docs-sub">Una página completa lista para copiar. <a href="./examples/starter.html">Verla funcionando</a>.</p>
+        <div class="docs-code"><pre>&lt;!doctype html&gt;
+&lt;html lang="es" data-bs-theme="light"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Mi app&lt;/title&gt;
+  &lt;link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&amp;display=swap" rel="stylesheet"&gt;
+  &lt;link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"&gt;
+  &lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"&gt;
+  &lt;link href="https://cdn.jsdelivr.net/npm/@seip/bootstrap-material@1/dist/mdl-bootstrap.min.css" rel="stylesheet"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header class="mdl-appbar"&gt;
+    &lt;nav class="navbar navbar-dark"&gt;
+      &lt;div class="container"&gt;&lt;span class="navbar-brand"&gt;Mi app&lt;/span&gt;&lt;/div&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+
+  &lt;main class="container py-4"&gt;
+    &lt;div class="card"&gt;
+      &lt;div class="card-body"&gt;
+        &lt;h1 class="h4"&gt;Hola, Material&lt;/h1&gt;
+        &lt;button class="btn btn-primary" onclick="MDL.showSnackbar({ message: '¡Funciona!' })"&gt;
+          Probar
+        &lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/main&gt;
+
+  &lt;script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"&gt;&lt;/script&gt;
+  &lt;script src="https://cdn.jsdelivr.net/npm/@seip/bootstrap-material@1/dist/mdl-bootstrap.min.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre></div>
+      </section>
+
+      <!-- ================= CLASES ================= -->
+      <section id="clases" class="docs-section">
+        <h2>Clases agregadas</h2>
+        <p class="docs-sub">
+          Todos los componentes de Bootstrap (<code>.btn</code>, <code>.card</code>, <code>.form-control</code>, <code>.modal</code>,
+          <code>.nav-tabs</code>, <code>.table</code>, <code>.alert</code>, <code>.progress</code>…) ya salen con estilo Material.
+          Además se agregan estas clases. <a href="./components.html">Ver todas en la galería</a>.
+        </p>
+        <div class="mdl-table-card mb-3">
+          <div class="table-responsive">
+            <table class="table docs-table align-middle mb-0">
+              <thead><tr><th scope="col">Clase</th><th scope="col">Descripción</th><th scope="col">Demo</th></tr></thead>
+              <tbody>
+                <tr><td><code>.btn-accent</code></td><td>Botón con color accent (pink).</td><td><button class="btn btn-accent btn-sm">Accent</button></td></tr>
+                <tr><td><code>.btn-flat</code>, <code>.btn-flat-primary</code>, <code>.btn-flat-accent</code></td><td>Botón plano sin elevación.</td><td><button class="btn btn-flat btn-flat-primary btn-sm">Flat</button></td></tr>
+                <tr><td><code>.btn-fab</code>, <code>.btn-fab-mini</code>, <code>.btn-fab-plain</code></td><td>Floating Action Button circular.</td><td><button class="btn btn-accent btn-fab btn-fab-mini" aria-label="Agregar"><span class="material-icons" aria-hidden="true">add</span></button></td></tr>
+                <tr><td><code>.btn-icon</code>, <code>.btn-icon-light</code></td><td>Botón de ícono circular.</td><td><button class="btn btn-icon" aria-label="Favorito"><span class="material-icons" aria-hidden="true">favorite</span></button></td></tr>
+                <tr><td><code>.mdl-appbar</code>, <code>.mdl-appbar-tabs</code></td><td>Barra superior con color primario y sub-barra de tabs.</td><td>—</td></tr>
+                <tr><td><code>.mdl-drawer</code></td><td>Estilo de menú lateral para <code>.offcanvas</code>.</td><td>—</td></tr>
+                <tr><td><code>.mdl-textfield</code> + <code>.mdl-label</code>, <code>.mdl-bar</code>, <code>.mdl-helper</code>, <code>.mdl-error</code></td><td>Input subrayado con etiqueta flotante (requiere <code>placeholder=" "</code>).</td><td>—</td></tr>
+                <tr><td><code>.mdl-chip</code>, <code>.mdl-chip-contact</code>, <code>.mdl-chip-delete</code></td><td>Chips, con avatar y botón de borrar (<code>data-mdl-chip-delete</code>).</td><td><span class="mdl-chip">Chip</span></td></tr>
+                <tr><td><code>.mdl-badge-wrap</code>, <code>.mdl-badge-dot</code></td><td>Badge flotante sobre íconos.</td><td>—</td></tr>
+                <tr><td><code>.mdl-card-media</code>, <code>.mdl-card-image</code>, <code>.mdl-card-event</code>, <code>.mdl-card-menu</code></td><td>Variantes de cards Material.</td><td>—</td></tr>
+                <tr><td><code>.mdl-card-hover</code></td><td>Card que se eleva al pasar el mouse.</td><td>—</td></tr>
+                <tr><td><code>.mdl-table-card</code> + <code>.mdl-table</code></td><td>Contenedor con elevación y tabla estilo Material.</td><td>—</td></tr>
+                <tr><td><code>.mdl-progress</code>, <code>.mdl-progress-accent</code>, <code>.mdl-progress-indeterminate</code></td><td>Barra de progreso fina Material (usar junto a <code>.progress</code>).</td><td style="min-width:120px"><div class="progress mdl-progress mdl-progress-indeterminate" role="progressbar" aria-label="Cargando"><div class="progress-bar"></div></div></td></tr>
+                <tr><td><code>.mdl-shadow-2dp</code> … <code>.mdl-shadow-16dp</code></td><td>Elevaciones: 2, 3, 4, 6, 8 y 16dp.</td><td>—</td></tr>
+                <tr><td><code>.form-check-accent</code>, <code>.form-range-accent</code></td><td>Checkbox/switch y slider en color accent.</td><td>—</td></tr>
+                <tr><td><code>.text-accent</code>, <code>.bg-accent</code>, <code>.alert-accent</code></td><td>Utilidades de color accent.</td><td><span class="text-accent fw-medium">accent</span></td></tr>
+                <tr><td><code>.no-ripple</code> / <code>[data-mdl-ripple]</code></td><td>Desactiva el ripple en un <code>.btn</code> / lo activa en cualquier elemento.</td><td>—</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3 class="h5 mt-4">Text field con etiqueta flotante</h3>
+        <div class="docs-code"><pre>&lt;div class="mdl-textfield"&gt;
+  &lt;input type="email" class="form-control" id="email" placeholder=" " required&gt;
+  &lt;label for="email" class="mdl-label"&gt;Email&lt;/label&gt;
+  &lt;span class="mdl-bar" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;span class="mdl-helper"&gt;nombre@dominio.com&lt;/span&gt;
+  &lt;span class="mdl-error"&gt;Email inválido&lt;/span&gt;
+&lt;/div&gt;</pre></div>
+      </section>
+
+      <!-- ================= JS ================= -->
+      <section id="js" class="docs-section">
+        <h2>JavaScript</h2>
+        <p class="docs-sub">
+          <code>mdl-bootstrap.js</code> es opcional: agrega el ripple, chips removibles, "seleccionar todo" en tablas
+          (<code>data-mdl-select-all</code>) y expone <code>window.MDL</code>.
+        </p>
+        <div class="docs-code"><pre>// Snackbar
+MDL.showSnackbar({
+  message: 'Archivo eliminado',
+  actionText: 'Deshacer',
+  onAction: () =&gt; console.log('deshacer'),
+  timeout: 3500
+});
+MDL.hideSnackbar();
+
+// Modo claro / oscuro / auto
+MDL.setColorScheme('dark');   // 'light' | 'dark' | 'auto'
+MDL.getColorScheme();         // → 'dark'</pre></div>
+        <button type="button" class="btn btn-primary" id="demo-snackbar">Probar snackbar</button>
+      </section>
+
+      <!-- ================= TEMA ================= -->
+      <section id="tema" class="docs-section">
+        <h2>Personalizar colores y modo oscuro</h2>
+        <p class="docs-sub">Sobrescribí las variables CSS después de cargar <code>mdl-bootstrap.css</code>.</p>
+        <div class="docs-code"><pre>:root {
+  --mdl-primary: #009688;          /* Teal 500 */
+  --mdl-primary-rgb: 0, 150, 136;
+  --mdl-primary-dark: #00796b;
+  --mdl-primary-light: #4db6ac;
+  --mdl-primary-subtle: #e0f2f1;
+
+  --mdl-accent: #ffab40;           /* Orange A200 */
+  --mdl-accent-rgb: 255, 171, 64;
+  --mdl-accent-dark: #ff9100;
+  --mdl-accent-light: #ffd180;
+  --mdl-accent-subtle: #fff3e0;
+}</pre></div>
+        <p>Modo oscuro: usá el atributo estándar de Bootstrap en <code>&lt;html&gt;</code> (también acepta <code>data-theme</code>):</p>
+        <div class="docs-code"><pre>&lt;html data-bs-theme="dark"&gt;   &lt;!-- o "light" / "auto" (sigue al sistema) --&gt;</pre></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="docs-footer border-top py-4 mt-4">
+    <div class="container d-flex flex-wrap justify-content-between gap-2 small text-secondary">
+      <span>Bootstrap Material · Apache-2.0</span>
+      <span>
+        <a href="https://github.com/seip25/bootstrap-material">GitHub</a> ·
+        <a href="https://www.npmjs.com/package/@seip/bootstrap-material">npm</a> ·
+        <a href="https://www.jsdelivr.com/package/npm/@seip/bootstrap-material">jsDelivr</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./dist/mdl-bootstrap.min.js"></script>
+  <script src="./assets/docs.js"></script>
+  <script>
+    document.getElementById('demo-snackbar').addEventListener('click', () => {
+      MDL.showSnackbar({ message: 'Hola desde Bootstrap Material', actionText: 'OK' });
+    });
+  </script>
+</body>
+</html>

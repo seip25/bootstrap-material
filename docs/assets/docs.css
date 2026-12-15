@@ -1,0 +1,42 @@
+/* Docs-only styles (not part of the package) */
+.docs-hero {
+  background-color: var(--mdl-appbar-bg, var(--mdl-primary));
+  color: #fff;
+  padding-block: 3.5rem 3rem;
+}
+.docs-hero .lead { color: rgba(255, 255, 255, 0.85); }
+.docs-hero code { color: #fff; background: rgba(255, 255, 255, 0.15); padding: 0.1rem 0.35rem; border-radius: 2px; }
+
+.docs-section { padding-block: 2.5rem; scroll-margin-top: 5rem; }
+.docs-section + .docs-section { border-top: 1px solid var(--mdl-divider); }
+.docs-section h2 { font-weight: 400; margin-bottom: 0.5rem; }
+.docs-section .docs-sub { color: var(--mdl-text-secondary); margin-bottom: 1.5rem; }
+
+.docs-code {
+  position: relative;
+  background-color: var(--mdl-code-bg);
+  color: var(--mdl-code-color);
+  border-radius: 2px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+}
+.docs-code pre { margin: 0; font-size: 0.8125rem; overflow-x: auto; white-space: pre; }
+.docs-code .docs-copy {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  background-color: rgba(0, 0, 0, 0.28);
+  color: #fff;
+  border: 0;
+  border-radius: 2px;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+.docs-code .docs-copy:hover { background-color: rgba(0, 0, 0, 0.48); }
+
+.docs-feature .material-icons { font-size: 2rem; color: var(--mdl-primary-text); }
+
+.docs-table td:first-child, .docs-table th:first-child { white-space: nowrap; }
+
+.docs-footer { background-color: var(--mdl-surface); }

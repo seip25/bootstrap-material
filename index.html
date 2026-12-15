@@ -1,0 +1,1111 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Material Design para Bootstrap 5 — Galería de Componentes</title>
+
+  <!-- Google Fonts: Roboto & Material Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 via CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Material Design Lite Theme Layer for Bootstrap 5 -->
+  <link href="./mdl-bootstrap.css" rel="stylesheet">
+
+  <style>
+    /* Gallery Showcase Layout Styles (only for this demo page) */
+    .skip-link {
+      position: absolute;
+      inset-block-start: -100px;
+      inset-inline-start: 1rem;
+      z-index: 2000;
+      background: var(--mdl-accent);
+      color: #ffffff;
+      padding: 0.5rem 1rem;
+      border-radius: 2px;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .skip-link:focus {
+      inset-block-start: 0.75rem;
+    }
+
+    .gallery-hero {
+      background-color: var(--mdl-surface);
+      border-bottom: 1px solid var(--mdl-divider);
+      padding-block: 2.5rem;
+    }
+
+    .gallery-section {
+      padding-block: 2.5rem;
+      scroll-margin-top: 8rem;
+    }
+
+    .gallery-section-title {
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--mdl-text-secondary);
+      margin-block-end: 0.25rem;
+    }
+
+    .gallery-section-subtitle {
+      font-size: 0.9rem;
+      color: var(--mdl-text-secondary);
+      margin-block-end: 1.5rem;
+    }
+
+    /* Classic MDL Showcase Box: soft canvas + white label footer + code strip */
+    .mdl-showcase {
+      background-color: var(--mdl-surface);
+      border-radius: 2px;
+      box-shadow: var(--mdl-shadow-2dp);
+      overflow: hidden;
+      margin-block-end: 1.5rem;
+    }
+
+    .mdl-showcase-stage {
+      background-color: var(--mdl-surface-muted);
+      padding: 2.25rem 1.5rem;
+    }
+
+    .mdl-showcase-caption {
+      background-color: var(--mdl-surface);
+      border-top: 1px solid var(--mdl-divider);
+      padding: 0.75rem 1.25rem;
+      font-size: 0.8125rem;
+      color: var(--mdl-text-secondary);
+      text-align: center;
+    }
+
+    .mdl-code-strip {
+      position: relative;
+      background-color: var(--mdl-code-bg);
+      border-top: 1px solid var(--mdl-divider);
+      padding: 2.25rem 1.25rem 1rem;
+    }
+
+    .mdl-code-strip pre {
+      margin: 0;
+      font-size: 0.8125rem;
+      color: var(--mdl-code-color);
+      overflow-x: auto;
+    }
+
+    .mdl-copy-btn {
+      position: absolute;
+      inset-block-start: 0.5rem;
+      inset-inline-end: 0.5rem;
+      background-color: rgba(0, 0, 0, 0.28);
+      color: #ffffff;
+      border: 0;
+      border-radius: 2px;
+      padding: 0.2rem 0.6rem;
+      font-size: 0.72rem;
+      text-transform: lowercase;
+      cursor: pointer;
+    }
+
+    .mdl-copy-btn:hover {
+      background-color: rgba(0, 0, 0, 0.48);
+    }
+
+    /* Theme Preview Mockup (inspired by MDL Customize) */
+    .mdl-theme-preview {
+      border-radius: 2px;
+      overflow: hidden;
+      box-shadow: var(--mdl-shadow-4dp);
+      background-color: var(--mdl-surface-muted);
+    }
+
+    .mdl-theme-preview-bar {
+      background-color: var(--mdl-appbar-bg);
+      color: #ffffff;
+      padding: 0.875rem 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 1.125rem;
+      font-weight: 400;
+    }
+
+    .mdl-theme-preview-body {
+      padding: 2rem 1.5rem 1.5rem;
+      position: relative;
+      min-block-size: 196px;
+    }
+
+    .mdl-swatch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 1px solid var(--mdl-divider);
+      border-radius: 2px;
+      background-color: var(--mdl-surface);
+      padding: 0.5rem 0.75rem;
+      font-size: 0.8125rem;
+      color: var(--mdl-text-primary);
+      cursor: pointer;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .mdl-swatch-btn:hover {
+      box-shadow: var(--mdl-shadow-2dp);
+    }
+
+    .mdl-swatch-btn.is-active {
+      border-color: var(--mdl-primary-text);
+      box-shadow: var(--mdl-shadow-3dp);
+      font-weight: 500;
+    }
+
+    .mdl-footer {
+      background-color: var(--mdl-surface);
+    }
+
+    .mdl-swatch-dots {
+      display: inline-flex;
+    }
+
+    .mdl-swatch-dot {
+      inline-size: 16px;
+      block-size: 16px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+    }
+
+    .mdl-swatch-dot + .mdl-swatch-dot {
+      margin-inline-start: -5px;
+    }
+
+    /* Decorative SVG Backdrop for MDL Signature Cards */
+    .mdl-card-welcome-art {
+      background:
+        radial-gradient(circle at 86% 42%, rgba(255, 224, 130, 0.34) 0 38px, transparent 39px),
+        linear-gradient(135deg, #311b92 0%, #4527a0 45%, #3f51b5 100%);
+      overflow: hidden;
+    }
+
+    .mdl-card-welcome-svg {
+      position: absolute;
+      inset: 0;
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    .mdl-card-square-art {
+      background: linear-gradient(135deg, #46b6ac 0%, #3f51b5 100%);
+    }
+
+    .mdl-card-image-art {
+      background:
+        radial-gradient(circle at 20% 25%, rgba(255, 64, 129, 0.45), transparent 55%),
+        linear-gradient(160deg, #283593 0%, #5c6bc0 55%, #ec407a 100%);
+    }
+
+    .floating-page-fab {
+      position: fixed;
+      inset-block-end: 1.5rem;
+      inset-inline-end: 1.5rem;
+      z-index: 1020;
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- ======================================================================
+       HEADER: App Bar + Sticky Section Tabs (Classic MDL Indigo Bar)
+       ====================================================================== -->
+  <header class="mdl-appbar sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-dark py-2" aria-label="Principal">
+      <div class="container">
+        <div class="d-flex align-items-center gap-2">
+          <button
+            class="btn btn-icon btn-icon-light text-white"
+            type="button"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#mdlDrawer"
+            aria-controls="mdlDrawer"
+            aria-label="Abrir menú lateral">
+            <span class="material-icons" aria-hidden="true">menu</span>
+          </button>
+
+          <a class="navbar-brand d-flex align-items-center gap-2 mb-0" href="#top">
+            <span class="material-icons" aria-hidden="true">layers</span>
+            <span>MDL + Bootstrap 5</span>
+          </a>
+        </div>
+
+        <div class="ms-auto d-flex align-items-center gap-1">
+          <div class="d-none d-lg-flex align-items-center gap-1">
+            <a class="nav-link active" href="#tema">Personalizar</a>
+            <a class="nav-link" href="#botones">Botones</a>
+            <a class="nav-link" href="#cards">Cards</a>
+            <a class="nav-link" href="#formularios">Formularios</a>
+            <a class="nav-link" href="#tablas">Tablas</a>
+            <a class="nav-link" href="#feedback">Diálogos</a>
+          </div>
+          <button
+            type="button"
+            id="theme-mode-toggle"
+            class="btn btn-icon btn-icon-light text-white ms-1"
+            aria-pressed="false"
+            aria-label="Activar modo oscuro"
+            title="Cambiar modo claro / oscuro">
+            <span class="material-icons" aria-hidden="true">dark_mode</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Sub-bar with classic Material active underline -->
+    <nav class="mdl-appbar-tabs" aria-label="Secciones de componentes">
+      <div class="container">
+        <div class="nav flex-nowrap">
+          <a class="nav-link active" href="#tema">Paleta Indigo &amp; Pink</a>
+          <a class="nav-link" href="#botones">Botones &amp; FAB</a>
+          <a class="nav-link" href="#cards">Cards</a>
+          <a class="nav-link" href="#formularios">Inputs &amp; Controles</a>
+          <a class="nav-link" href="#tabs">Tabs</a>
+          <a class="nav-link" href="#tablas">Tablas</a>
+          <a class="nav-link" href="#chips">Chips &amp; Progreso</a>
+          <a class="nav-link" href="#feedback">Diálogos &amp; Snackbar</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Material Drawer (Bootstrap 5 Offcanvas) -->
+  <div class="offcanvas offcanvas-start mdl-drawer" tabindex="-1" id="mdlDrawer" aria-labelledby="mdlDrawerLabel">
+    <div class="offcanvas-header">
+      <h2 class="offcanvas-title fs-5 fw-medium mb-0" id="mdlDrawerLabel">MDL + Bootstrap 5</h2>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Cerrar menú"></button>
+    </div>
+    <div class="offcanvas-body p-0">
+      <div class="list-group list-group-flush py-2">
+        <a href="#tema" class="list-group-item active" data-bs-dismiss="offcanvas">
+          <span class="material-icons" aria-hidden="true">palette</span>
+          Paleta y Vista Previa
+        </a>
+        <a href="#botones" class="list-group-item" data-bs-dismiss="offcanvas">
+          <span class="material-icons" aria-hidden="true">smart_button</span>
+          Botones y FABs
+        </a>
+        <a href="#cards" class="list-group-item" data-bs-dismiss="offcanvas">
+          <span class="material-icons" aria-hidden="true">view_agenda</span>
+          Cards
+        </a>
+        <a href="#formularios" class="list-group-item" data-bs-dismiss="offcanvas">
+          <span class="material-icons" aria-hidden="true">text_fields</span>
+          Inputs y Controles
+        </a>
+        <a href="#tabs" class="list-group-item" data-bs-dismiss="offcanvas">
+          <span class="material-icons" aria-hidden="true">tab</span>
+          Tabs
+        </a>
+        <a href="#tablas" class="list-group-item" data-bs-dismiss="offcanvas">
+          <span class="material-icons" aria-hidden="true">table_chart</span>
+          Tabla de Datos
+        </a>
+        <a href="#chips" class="list-group-item" data-bs-dismiss="offcanvas">
+          <span class="material-icons" aria-hidden="true">label</span>
+          Chips, Badges y Progreso
+        </a>
+        <a href="#feedback" class="list-group-item" data-bs-dismiss="offcanvas">
+          <span class="material-icons" aria-hidden="true">notifications</span>
+          Diálogos, Alerts y Snackbar
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MAIN CONTENT
+       ====================================================================== -->
+  <main id="main-content" tabindex="-1">
+    <!-- Hero Intro -->
+    <section id="top" class="gallery-hero">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-8">
+            <h1 class="display-6 fw-light mb-2">Material Design Lite en Bootstrap 5</h1>
+            <p class="text-secondary mb-3">
+              Galería interactiva en LTR (izquierda a derecha) usando Bootstrap 5.3 por CDN + una capa ligera de tema
+              (<code>mdl-bootstrap.css</code> y <code>mdl-bootstrap.js</code>) con la estética de papel, elevaciones,
+              efecto ripple y paleta Indigo &amp; Pink clásica de MDL.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="#cards" class="btn btn-primary">Ver Cards</a>
+              <a href="#botones" class="btn btn-accent">Probar FAB &amp; Ripple</a>
+              <button type="button" class="btn btn-flat btn-flat-primary" data-bs-toggle="modal" data-bs-target="#mdlDemoModal">
+                Abrir Diálogo
+              </button>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="card">
+              <div class="card-body">
+                <div class="d-flex align-items-center gap-2 mb-2 text-body-emphasis fw-medium">
+                  <span class="material-icons text-primary" aria-hidden="true">check_circle</span>
+                  <span>100% compatible con Bootstrap 5</span>
+                </div>
+                <p class="mb-0">
+                  Mantiene la grilla (<code>row</code>/<code>col</code>), utilidades y JS nativo de Bootstrap 5
+                  (Modals, Offcanvas, Tabs), sobrescribiendo tokens y componentes con CSS puro.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <!-- ====================================================================
+           1. THEME CUSTOMIZER & PREVIEW (Inspired by MDL Customize)
+           ==================================================================== -->
+      <section id="tema" class="gallery-section border-bottom">
+        <h2 class="gallery-section-title">Personalizar Paleta</h2>
+        <p class="gallery-section-subtitle">
+          Probá en vivo el Indigo &amp; Pink clásico de MDL o variantes un poco más suaves para elegir el tono que más te guste.
+        </p>
+
+        <div class="row g-4 align-items-start">
+          <div class="col-lg-7">
+            <p id="active-theme-label" class="small fw-medium text-secondary mb-3">
+              MDL Clásico (Indigo 500 + Pink A200) — Primary #3F51B5 / Accent #FF4081
+            </p>
+
+            <div class="d-flex flex-wrap gap-2 mb-4" role="group" aria-label="Paletas Material Design">
+              <button type="button" class="mdl-swatch-btn is-active" data-theme-preset="classic" aria-pressed="true">
+                <span class="mdl-swatch-dots" aria-hidden="true">
+                  <span class="mdl-swatch-dot" style="background:#3f51b5"></span>
+                  <span class="mdl-swatch-dot" style="background:#ff4081"></span>
+                </span>
+                MDL Clásico (Indigo + Pink)
+              </button>
+
+              <button type="button" class="mdl-swatch-btn" data-theme-preset="soft" aria-pressed="false">
+                <span class="mdl-swatch-dots" aria-hidden="true">
+                  <span class="mdl-swatch-dot" style="background:#5c6bc0"></span>
+                  <span class="mdl-swatch-dot" style="background:#f06292"></span>
+                </span>
+                Indigo &amp; Pink Suave
+              </button>
+
+              <button type="button" class="mdl-swatch-btn" data-theme-preset="pastel" aria-pressed="false">
+                <span class="mdl-swatch-dots" aria-hidden="true">
+                  <span class="mdl-swatch-dot" style="background:#6675c8"></span>
+                  <span class="mdl-swatch-dot" style="background:#f48fb1"></span>
+                </span>
+                Pastel Material
+              </button>
+
+              <button type="button" class="mdl-swatch-btn" data-theme-preset="deepPurple" aria-pressed="false">
+                <span class="mdl-swatch-dots" aria-hidden="true">
+                  <span class="mdl-swatch-dot" style="background:#673ab7"></span>
+                  <span class="mdl-swatch-dot" style="background:#ff4081"></span>
+                </span>
+                Deep Purple + Pink
+              </button>
+
+              <button type="button" class="mdl-swatch-btn" data-theme-preset="teal" aria-pressed="false">
+                <span class="mdl-swatch-dots" aria-hidden="true">
+                  <span class="mdl-swatch-dot" style="background:#009688"></span>
+                  <span class="mdl-swatch-dot" style="background:#ff4081"></span>
+                </span>
+                Teal + Pink
+              </button>
+            </div>
+
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-3" role="group" aria-label="Modo de color">
+              <span class="small text-secondary me-1">Modo:</span>
+              <button type="button" class="mdl-swatch-btn is-active" data-color-mode="light" aria-pressed="true">
+                <span class="material-icons fs-6" aria-hidden="true">light_mode</span>
+                Claro
+              </button>
+              <button type="button" class="mdl-swatch-btn" data-color-mode="dark" data-color-attr="data-bs-theme" aria-pressed="false">
+                <span class="material-icons fs-6" aria-hidden="true">dark_mode</span>
+                Oscuro (<code>data-bs-theme</code>)
+              </button>
+              <button type="button" class="mdl-swatch-btn" data-color-mode="dark" data-color-attr="data-theme" aria-pressed="false">
+                <span class="material-icons fs-6" aria-hidden="true">contrast</span>
+                Oscuro (<code>data-theme</code>)
+              </button>
+            </div>
+
+            <div class="mdl-code-strip rounded-1">
+              <button type="button" class="mdl-copy-btn" data-copy-target="theme-tokens-snippet">copiar css</button>
+              <pre><code id="theme-tokens-snippet">:root {
+  --mdl-primary: #3f51b5;
+  --mdl-primary-dark: #303f9f;
+  --mdl-accent: #ff4081;
+  --mdl-accent-dark: #f50057;
+}</code></pre>
+            </div>
+          </div>
+
+          <!-- Classic MDL Theme Preview Box -->
+          <div class="col-lg-5">
+            <div class="mdl-theme-preview">
+              <div class="mdl-theme-preview-bar">
+                <span class="material-icons" aria-hidden="true">menu</span>
+                <span>Theme Preview</span>
+              </div>
+              <div class="mdl-theme-preview-body">
+                <h3 class="display-6 fw-light text-secondary mb-2">Try it out</h3>
+                <p class="text-secondary small mb-4">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                <div class="d-flex align-items-center justify-content-between">
+                  <button type="button" class="btn btn-primary" data-demo-toast="Botón primario pulsado">Button</button>
+                  <button
+                    type="button"
+                    class="btn btn-accent btn-fab"
+                    aria-label="Nuevo mensaje"
+                    data-demo-toast="FAB de mensaje pulsado">
+                    <span class="material-icons" aria-hidden="true">mail</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           2. BUTTONS & FABS (Inspired by MDL Buttons Showcase)
+           ==================================================================== -->
+      <section id="botones" class="gallery-section border-bottom">
+        <h2 class="gallery-section-title">Buttons</h2>
+        <p class="gallery-section-subtitle">Variaciones de botones Material Design con elevación y efecto ripple.</p>
+
+        <!-- Colored & Plain FABs -->
+        <div class="mdl-showcase">
+          <div class="mdl-showcase-stage">
+            <div class="d-flex flex-wrap justify-content-center align-items-end gap-5">
+              <div class="text-center">
+                <button type="button" class="btn btn-accent btn-fab" aria-label="Agregar elemento (FAB rosa)" data-demo-toast="Colored FAB con ripple">
+                  <span class="material-icons" aria-hidden="true">add</span>
+                </button>
+                <div class="small text-secondary mt-3">Colored FAB (Ripple)</div>
+              </div>
+
+              <div class="text-center">
+                <button type="button" class="btn btn-primary btn-fab" aria-label="Editar elemento (FAB indigo)" data-demo-toast="Primary Indigo FAB">
+                  <span class="material-icons" aria-hidden="true">edit</span>
+                </button>
+                <div class="small text-secondary mt-3">Primary FAB</div>
+              </div>
+
+              <div class="text-center">
+                <button type="button" class="btn btn-fab btn-fab-plain" aria-label="Agregar elemento (FAB neutro)" data-demo-toast="Plain FAB con ripple">
+                  <span class="material-icons" aria-hidden="true">add</span>
+                </button>
+                <div class="small text-secondary mt-3">Plain FAB</div>
+              </div>
+
+              <div class="text-center">
+                <button type="button" class="btn btn-fab" disabled aria-label="FAB deshabilitado">
+                  <span class="material-icons" aria-hidden="true">add</span>
+                </button>
+                <div class="small text-secondary mt-3">Disabled</div>
+              </div>
+
+              <div class="text-center">
+                <button type="button" class="btn btn-accent btn-fab btn-fab-mini" aria-label="Mini FAB rosa" data-demo-toast="Mini FAB pulsado">
+                  <span class="material-icons" aria-hidden="true">add</span>
+                </button>
+                <div class="small text-secondary mt-3">Mini FAB</div>
+              </div>
+            </div>
+          </div>
+          <div class="mdl-showcase-caption">Floating Action Buttons (FAB)</div>
+          <div class="mdl-code-strip">
+            <button type="button" class="mdl-copy-btn" data-copy-target="code-fab">click to copy</button>
+            <pre><code id="code-fab">&lt;!-- Colored FAB with ripple --&gt;
+&lt;button type="button" class="btn btn-accent btn-fab" aria-label="Agregar"&gt;
+  &lt;span class="material-icons" aria-hidden="true"&gt;add&lt;/span&gt;
+&lt;/button&gt;
+
+&lt;!-- Plain FAB --&gt;
+&lt;button type="button" class="btn btn-fab btn-fab-plain" aria-label="Agregar"&gt;
+  &lt;span class="material-icons" aria-hidden="true"&gt;add&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+          </div>
+        </div>
+
+        <!-- Raised, Flat & Icon Buttons -->
+        <div class="mdl-showcase">
+          <div class="mdl-showcase-stage">
+            <div class="row g-4 text-center">
+              <div class="col-md-4">
+                <h3 class="h6 text-secondary text-uppercase mb-3">Raised Buttons</h3>
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                  <button type="button" class="btn btn-light">Button</button>
+                  <button type="button" class="btn btn-primary">Indigo</button>
+                  <button type="button" class="btn btn-accent">Pink</button>
+                  <button type="button" class="btn btn-primary" disabled>Disabled</button>
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <h3 class="h6 text-secondary text-uppercase mb-3">Flat Buttons</h3>
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                  <button type="button" class="btn btn-flat">Button</button>
+                  <button type="button" class="btn btn-flat btn-flat-primary">Primary</button>
+                  <button type="button" class="btn btn-flat btn-flat-accent">Accent</button>
+                  <button type="button" class="btn btn-flat" disabled>Disabled</button>
+                </div>
+              </div>
+
+              <div class="col-md-4">
+                <h3 class="h6 text-secondary text-uppercase mb-3">Icon Buttons</h3>
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                  <button type="button" class="btn btn-icon" aria-label="Favorito" data-demo-toast="Marcado como favorito">
+                    <span class="material-icons" aria-hidden="true">favorite_border</span>
+                  </button>
+                  <button type="button" class="btn btn-icon text-primary" aria-label="Compartir" data-demo-toast="Enlace listo para compartir">
+                    <span class="material-icons" aria-hidden="true">share</span>
+                  </button>
+                  <button type="button" class="btn btn-icon text-accent" aria-label="Me gusta" data-demo-toast="Te gusta este componente">
+                    <span class="material-icons" aria-hidden="true">mood</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mdl-showcase-caption">Raised, Flat &amp; Icon Buttons</div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           3. CARDS (Inspired by MDL Wide, Square, Image & Event Cards)
+           ==================================================================== -->
+      <section id="cards" class="gallery-section border-bottom">
+        <h2 class="gallery-section-title">Cards</h2>
+        <p class="gallery-section-subtitle">Piezas independientes de papel con sombra 2dp, bordes limpios y acciones flat.</p>
+
+        <!-- Wide Card Showcase (Classic MDL "Welcome" Card in LTR) -->
+        <div class="mdl-showcase">
+          <div class="mdl-showcase-stage d-flex justify-content-center">
+            <article class="card mdl-card-hover w-100" style="max-inline-size: 512px;">
+              <div class="mdl-card-media mdl-card-welcome-art">
+                <!-- Lightweight inline SVG inspired by MDL's classic space tower illustration -->
+                <svg class="mdl-card-welcome-svg" viewBox="0 0 512 176" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <circle cx="48" cy="116" r="2.5" fill="#fff59d" opacity="0.85"/>
+                  <circle cx="140" cy="48" r="2" fill="#ffffff" opacity="0.65"/>
+                  <circle cx="290" cy="36" r="2.5" fill="#fff59d" opacity="0.8"/>
+                  <circle cx="412" cy="128" r="3" fill="#fff59d" opacity="0.75"/>
+                  <circle cx="458" cy="78" r="2" fill="#ffffff" opacity="0.6"/>
+                  <!-- Rocket / Tower silhouette -->
+                  <path d="M298 176 L316 0 L338 0 L356 176 Z" fill="#cfd8dc" opacity="0.9"/>
+                  <rect x="319" y="106" width="10" height="70" fill="#42a5f5" opacity="0.75"/>
+                  <rect x="325" y="42" width="32" height="44" rx="14" fill="#a5d6a7" opacity="0.92"/>
+                  <!-- Scaffolding & Astronaut -->
+                  <g stroke="#26c6da" stroke-width="2" fill="none" opacity="0.85">
+                    <line x1="252" y1="92" x2="298" y2="92"/>
+                    <line x1="262" y1="92" x2="262" y2="176"/>
+                    <line x1="286" y1="92" x2="286" y2="176"/>
+                    <line x1="262" y1="114" x2="286" y2="138"/>
+                    <line x1="286" y1="114" x2="262" y2="138"/>
+                    <line x1="262" y1="142" x2="286" y2="166"/>
+                    <line x1="286" y1="142" x2="262" y2="166"/>
+                  </g>
+                  <circle cx="274" cy="48" r="9" fill="#e1f5fe"/>
+                  <rect x="269" y="57" width="10" height="19" rx="3" fill="#90caf9"/>
+                  <line x1="271" y1="76" x2="269" y2="92" stroke="#e1f5fe" stroke-width="3"/>
+                  <line x1="277" y1="76" x2="279" y2="92" stroke="#e1f5fe" stroke-width="3"/>
+                </svg>
+
+                <button
+                  type="button"
+                  class="btn btn-icon btn-icon-light mdl-card-menu"
+                  aria-label="Compartir tarjeta Welcome"
+                  data-demo-toast="Tarjeta Welcome compartida">
+                  <span class="material-icons" aria-hidden="true">share</span>
+                </button>
+                <h3 class="mdl-card-media-title">Welcome</h3>
+              </div>
+
+              <div class="card-body">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris sagittis pellentesque lacus eleifend lacinia...
+              </div>
+
+              <div class="card-footer">
+                <button type="button" class="btn btn-flat btn-flat-primary" data-demo-toast="Iniciando guía de inicio">
+                  Get Started
+                </button>
+              </div>
+            </article>
+          </div>
+          <div class="mdl-showcase-caption">Wide Card (estilo clásico MDL en LTR)</div>
+          <div class="mdl-code-strip">
+            <button type="button" class="mdl-copy-btn" data-copy-target="code-card">click to copy</button>
+            <pre><code id="code-card">&lt;article class="card mdl-card-hover"&gt;
+  &lt;div class="mdl-card-media bg-primary"&gt;
+    &lt;button type="button" class="btn btn-icon btn-icon-light mdl-card-menu" aria-label="Compartir"&gt;
+      &lt;span class="material-icons" aria-hidden="true"&gt;share&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;h3 class="mdl-card-media-title"&gt;Welcome&lt;/h3&gt;
+  &lt;/div&gt;
+  &lt;div class="card-body"&gt;Contenido de la card...&lt;/div&gt;
+  &lt;div class="card-footer"&gt;
+    &lt;button type="button" class="btn btn-flat btn-flat-primary"&gt;Get Started&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/article&gt;</code></pre>
+          </div>
+        </div>
+
+        <!-- Square, Image & Event Cards Row -->
+        <div class="row g-4">
+          <!-- Square Card -->
+          <div class="col-md-4">
+            <article class="card mdl-card-hover h-100">
+              <div class="mdl-card-media mdl-card-square-art">
+                <h3 class="mdl-card-media-title">Update</h3>
+              </div>
+              <div class="card-body">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenan convallis.
+              </div>
+              <div class="card-footer">
+                <button type="button" class="btn btn-flat btn-flat-primary">View Updates</button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Image Card -->
+          <div class="col-md-4">
+            <article class="card mdl-card-hover h-100">
+              <div class="mdl-card-image mdl-card-image-art h-100">
+                <div class="mdl-card-image-scrim d-flex align-items-center justify-content-between">
+                  <span class="small fw-medium">gallery-indigo-pink.jpg</span>
+                  <span class="material-icons fs-5" aria-hidden="true">photo_camera</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Event Card -->
+          <div class="col-md-4">
+            <article class="card mdl-card-hover mdl-card-event h-100">
+              <div class="card-body d-flex flex-column justify-content-between py-4">
+                <div>
+                  <div class="small text-uppercase opacity-75 mb-1">Próximo evento</div>
+                  <h3 class="fs-4 fw-light mb-1">Featured event:</h3>
+                  <p class="fs-5 fw-normal mb-0">May 24, 2026<br>7-11pm</p>
+                </div>
+              </div>
+              <div class="card-footer justify-content-between">
+                <button type="button" class="btn btn-flat" data-demo-toast="Evento agregado al calendario">
+                  Add to Calendar
+                </button>
+                <span class="material-icons me-2" aria-hidden="true">event</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           4. TEXT FIELDS & FORM CONTROLS
+           ==================================================================== -->
+      <section id="formularios" class="gallery-section border-bottom">
+        <h2 class="gallery-section-title">Text Fields &amp; Controls</h2>
+        <p class="gallery-section-subtitle">Inputs subrayados con etiqueta flotante Material, toggles, radios y slider.</p>
+
+        <div class="card">
+          <div class="card-body p-4">
+            <form id="mdl-demo-form" novalidate aria-labelledby="form-demo-heading">
+              <h3 id="form-demo-heading" class="h5 text-body-emphasis fw-normal mb-4">Formulario de ejemplo</h3>
+
+              <div class="row g-4">
+                <div class="col-md-6">
+                  <div class="mdl-textfield">
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="mdl-name"
+                      name="fullName"
+                      placeholder=" "
+                      autocomplete="name"
+                      required>
+                    <label for="mdl-name" class="mdl-label">Nombre completo *</label>
+                    <span class="mdl-bar" aria-hidden="true"></span>
+                    <span class="mdl-error">Ingresá tu nombre completo.</span>
+                  </div>
+
+                  <div class="mdl-textfield">
+                    <input
+                      type="email"
+                      class="form-control"
+                      id="mdl-email"
+                      name="email"
+                      placeholder=" "
+                      autocomplete="email"
+                      autocorrect="off"
+                      autocapitalize="none"
+                      spellcheck="false"
+                      aria-describedby="mdl-email-help"
+                      required>
+                    <label for="mdl-email" class="mdl-label">Correo electrónico *</label>
+                    <span class="mdl-bar" aria-hidden="true"></span>
+                    <span id="mdl-email-help" class="mdl-helper">Ej: nombre@dominio.com</span>
+                    <span class="mdl-error">Ingresá un correo válido.</span>
+                  </div>
+
+                  <div class="mdl-textfield">
+                    <select class="form-select" id="mdl-role" name="role">
+                      <option value="design">Diseño UI / UX</option>
+                      <option value="frontend">Desarrollo Frontend</option>
+                      <option value="fullstack">Full Stack</option>
+                    </select>
+                    <label for="mdl-role" class="mdl-label">Área de interés</label>
+                    <span class="mdl-bar" aria-hidden="true"></span>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <fieldset class="mb-4">
+                    <legend class="fs-6 fw-medium text-body-emphasis mb-2">Opciones de estilo (Checkboxes &amp; Switch)</legend>
+                    <div class="form-check mb-2">
+                      <input class="form-check-input" type="checkbox" id="check-ripple" name="ripple" checked>
+                      <label class="form-check-label" for="check-ripple">Activar efecto ripple en botones</label>
+                    </div>
+                    <div class="form-check form-check-accent mb-2">
+                      <input class="form-check-input" type="checkbox" id="check-accent" name="accent" checked>
+                      <label class="form-check-label" for="check-accent">Usar acento Pink A200</label>
+                    </div>
+                    <div class="form-check form-switch mt-3">
+                      <input class="form-check-input" type="checkbox" id="switch-shadows" name="shadows" checked>
+                      <label class="form-check-label" for="switch-shadows">Elevaciones tipo papel (Material 1)</label>
+                    </div>
+                    <div class="form-check form-switch form-check-accent mt-2">
+                      <input class="form-check-input" type="checkbox" id="switch-notifications" name="notifications">
+                      <label class="form-check-label" for="switch-notifications">Notificaciones con Snackbar</label>
+                    </div>
+                  </fieldset>
+
+                  <fieldset class="mb-4">
+                    <legend class="fs-6 fw-medium text-body-emphasis mb-2">Densidad (Radios)</legend>
+                    <div class="d-flex flex-wrap gap-4">
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" name="density" id="density-normal" value="normal" checked>
+                        <label class="form-check-label" for="density-normal">Normal</label>
+                      </div>
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" name="density" id="density-compact" value="compact">
+                        <label class="form-check-label" for="density-compact">Compacta</label>
+                      </div>
+                      <div class="form-check form-check-accent">
+                        <input class="form-check-input" type="radio" name="density" id="density-spacious" value="spacious">
+                        <label class="form-check-label" for="density-spacious">Amplia</label>
+                      </div>
+                    </div>
+                  </fieldset>
+
+                  <div>
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                      <label for="mdl-range-primary" class="form-label mb-0 text-body-emphasis">Intensidad de sombra</label>
+                      <output id="mdl-range-value" for="mdl-range-primary" class="small fw-medium text-primary">65%</output>
+                    </div>
+                    <input type="range" class="form-range" min="0" max="100" value="65" id="mdl-range-primary">
+                  </div>
+                </div>
+              </div>
+
+              <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+                <button type="reset" class="btn btn-flat">Limpiar</button>
+                <button type="submit" class="btn btn-primary">Guardar cambios</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           5. TABS (Bootstrap Tabs with MDL Animated Indicator)
+           ==================================================================== -->
+      <section id="tabs" class="gallery-section border-bottom">
+        <h2 class="gallery-section-title">Tabs</h2>
+        <p class="gallery-section-subtitle">Pestañas nativas de Bootstrap 5 con barra indicadora animada estilo Material.</p>
+
+        <div class="card">
+          <ul class="nav nav-tabs mdl-tabs px-3" id="mdlDemoTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="tab-overview-btn" data-bs-toggle="tab" data-bs-target="#tab-overview" type="button" role="tab" aria-controls="tab-overview" aria-selected="true">
+                Resumen
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="tab-tokens-btn" data-bs-toggle="tab" data-bs-target="#tab-tokens" type="button" role="tab" aria-controls="tab-tokens" aria-selected="false">
+                Variables CSS
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="tab-usage-btn" data-bs-toggle="tab" data-bs-target="#tab-usage" type="button" role="tab" aria-controls="tab-usage" aria-selected="false">
+                Cómo usarlo
+              </button>
+            </li>
+          </ul>
+          <div class="tab-content p-4" id="mdlDemoTabsContent">
+            <div class="tab-pane fade show active" id="tab-overview" role="tabpanel" aria-labelledby="tab-overview-btn">
+              <h3 class="h6 text-body-emphasis">Sin romper Bootstrap 5</h3>
+              <p class="text-secondary mb-0">
+                Solo sumando <code>.mdl-tabs</code> a tu <code>.nav.nav-tabs</code> de Bootstrap ya tenés el estilo de
+                pestañas limpias con indicador inferior animado y manejo de accesibilidad integrado de Bootstrap.
+              </p>
+            </div>
+            <div class="tab-pane fade" id="tab-tokens" role="tabpanel" aria-labelledby="tab-tokens-btn">
+              <h3 class="h6 text-body-emphasis">Personalizable en segundos</h3>
+              <p class="text-secondary mb-0">
+                Toda la paleta responde a <code>--mdl-primary</code> y <code>--mdl-accent</code>. Si querés un Indigo más
+                pastel o un Pink más sutil, basta con cambiar esas 4 variables al inicio de <code>mdl-bootstrap.css</code>.
+              </p>
+            </div>
+            <div class="tab-pane fade" id="tab-usage" role="tabpanel" aria-labelledby="tab-usage-btn">
+              <h3 class="h6 text-body-emphasis">Dos archivos listos para copiar</h3>
+              <p class="text-secondary mb-0">
+                En cualquier proyecto HTML con Bootstrap 5 por CDN, cargá <code>mdl-bootstrap.css</code> después del CSS de
+                Bootstrap y <code>mdl-bootstrap.js</code> al final del <code>&lt;body&gt;</code>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           6. DATA TABLE (MDL Paper Table)
+           ==================================================================== -->
+      <section id="tablas" class="gallery-section border-bottom">
+        <h2 class="gallery-section-title">Data Tables</h2>
+        <p class="gallery-section-subtitle">Tablas limpias sobre papel 2dp con selección por fila y columnas numéricas alineadas a la derecha.</p>
+
+        <div class="mdl-table-card">
+          <div class="table-responsive">
+            <table class="table mdl-table align-middle">
+              <caption class="visually-hidden">Inventario de materiales de ejemplo</caption>
+              <thead>
+                <tr>
+                  <th scope="col" style="inline-size: 48px;">
+                    <input class="form-check-input" type="checkbox" data-mdl-select-all aria-label="Seleccionar todas las filas">
+                  </th>
+                  <th scope="col">Material</th>
+                  <th scope="col">Estado</th>
+                  <th scope="col" class="text-end">Cantidad</th>
+                  <th scope="col" class="text-end">Precio unitario</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><input class="form-check-input" type="checkbox" aria-label="Seleccionar Acrílico transparente"></td>
+                  <td>Acrílico (Transparente)</td>
+                  <td><span class="badge bg-primary fw-normal">En stock</span></td>
+                  <td class="text-end">25</td>
+                  <td class="text-end">$2.90</td>
+                </tr>
+                <tr>
+                  <td><input class="form-check-input" type="checkbox" checked aria-label="Seleccionar Madera laminada"></td>
+                  <td>Madera laminada (Abedul)</td>
+                  <td><span class="badge bg-accent fw-normal">Destacado</span></td>
+                  <td class="text-end">50</td>
+                  <td class="text-end">$1.25</td>
+                </tr>
+                <tr>
+                  <td><input class="form-check-input" type="checkbox" aria-label="Seleccionar Aluminio anodizado"></td>
+                  <td>Aluminio anodizado</td>
+                  <td><span class="badge bg-secondary fw-normal">Pedido</span></td>
+                  <td class="text-end">10</td>
+                  <td class="text-end">$2.35</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           7. CHIPS, BADGES & PROGRESS
+           ==================================================================== -->
+      <section id="chips" class="gallery-section border-bottom">
+        <h2 class="gallery-section-title">Chips, Badges &amp; Progress</h2>
+        <p class="gallery-section-subtitle">Etiquetas compactas, contadores en Pink A200 y barras de progreso animadas.</p>
+
+        <div class="row g-4">
+          <div class="col-md-6">
+            <div class="card h-100">
+              <div class="card-body p-4">
+                <h3 class="h6 text-body-emphasis mb-3">Chips &amp; Badges</h3>
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-4">
+                  <span class="mdl-chip">Basic Chip</span>
+
+                  <span class="mdl-chip mdl-chip-has-contact">
+                    <span class="mdl-chip-contact" aria-hidden="true">A</span>
+                    Contact Chip
+                  </span>
+
+                  <span class="mdl-chip mdl-chip-has-contact" data-chip-label="Indigo Theme">
+                    <span class="mdl-chip-contact bg-accent" aria-hidden="true">M</span>
+                    Indigo Theme
+                    <button type="button" class="mdl-chip-delete" data-mdl-chip-delete aria-label="Eliminar chip Indigo Theme">
+                      <span class="material-icons fs-6" aria-hidden="true">cancel</span>
+                    </button>
+                  </span>
+
+                  <span class="mdl-chip" data-chip-label="Bootstrap 5">
+                    Bootstrap 5
+                    <button type="button" class="mdl-chip-delete" data-mdl-chip-delete aria-label="Eliminar chip Bootstrap 5">
+                      <span class="material-icons fs-6" aria-hidden="true">cancel</span>
+                    </button>
+                  </span>
+                </div>
+
+                <div class="d-flex flex-wrap align-items-center gap-4 pt-2">
+                  <span class="mdl-badge-wrap">
+                    <span class="material-icons text-secondary fs-3" aria-hidden="true">account_box</span>
+                    <span class="mdl-badge-dot" aria-label="4 notificaciones">4</span>
+                  </span>
+
+                  <span class="mdl-badge-wrap">
+                    <span class="material-icons text-secondary fs-3" aria-hidden="true">mail</span>
+                    <span class="mdl-badge-dot" aria-label="12 mensajes">12</span>
+                  </span>
+
+                  <span class="mdl-badge-wrap pe-2">
+                    <span class="fw-medium">Bandeja</span>
+                    <span class="mdl-badge-dot" aria-label="3 pendientes">3</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="card h-100">
+              <div class="card-body p-4">
+                <h3 class="h6 text-body-emphasis mb-3">Progress &amp; Spinners</h3>
+
+                <div class="mb-3">
+                  <div class="small text-secondary mb-1">Determinate (Indigo 62%)</div>
+                  <div class="progress mdl-progress" role="progressbar" aria-label="Progreso de carga" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-bar" style="width: 62%"></div>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <div class="small text-secondary mb-1">Indeterminate (Pink Accent)</div>
+                  <div class="progress mdl-progress mdl-progress-accent mdl-progress-indeterminate" role="progressbar" aria-label="Cargando en curso">
+                    <div class="progress-bar"></div>
+                  </div>
+                </div>
+
+                <div class="d-flex align-items-center gap-3 pt-2">
+                  <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Cargando...</span>
+                  </div>
+                  <div class="spinner-border text-accent" role="status">
+                    <span class="visually-hidden">Cargando...</span>
+                  </div>
+                  <span class="small text-secondary">Spinners adaptados a Primary y Accent</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           8. DIALOGS, ALERTS & SNACKBAR
+           ==================================================================== -->
+      <section id="feedback" class="gallery-section">
+        <h2 class="gallery-section-title">Dialogs, Alerts &amp; Snackbar</h2>
+        <p class="gallery-section-subtitle">Feedback visual limpio usando Bootstrap Modal + alertas y Snackbar accesible.</p>
+
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <div class="alert alert-primary d-flex align-items-center gap-2 mb-3" role="alert">
+              <span class="material-icons" aria-hidden="true">info</span>
+              <span><strong>Info:</strong> Alerta con borde lateral Indigo y sombra suave 2dp.</span>
+            </div>
+            <div class="alert alert-accent d-flex align-items-center gap-2 mb-0" role="alert">
+              <span class="material-icons" aria-hidden="true">auto_awesome</span>
+              <span><strong>Accent:</strong> Variante suave en Pink para avisos destacados.</span>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="card h-100">
+              <div class="card-body p-4 d-flex flex-column justify-content-between">
+                <div>
+                  <h3 class="h6 text-body-emphasis mb-2">Diálogo Modal &amp; Snackbar</h3>
+                  <p class="mb-3">
+                    Los modales de Bootstrap adoptan la sombra 16dp, esquinas de 2px y botones flat en mayúsculas.
+                  </p>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                  <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#mdlDemoModal">
+                    Mostrar Diálogo
+                  </button>
+                  <button type="button" class="btn btn-accent" id="demo-snackbar-btn">
+                    Mostrar Snackbar
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Material Dialog (Bootstrap 5 Modal) -->
+  <div class="modal fade" id="mdlDemoModal" tabindex="-1" aria-labelledby="mdlDemoModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="mdlDemoModalLabel">¿Usar este estilo Material?</h2>
+        </div>
+        <div class="modal-body">
+          Este diálogo es un <code>.modal</code> estándar de Bootstrap 5 estilizado con sombra 16dp, bordes de 2px y
+          acciones planas en mayúsculas, exactamente como en Material Design Lite.
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-flat" data-bs-dismiss="modal">Cancelar</button>
+          <button type="button" class="btn btn-flat btn-flat-primary" data-bs-dismiss="modal" data-demo-toast="Diálogo confirmado">
+            Aceptar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fixed Bottom-Right Floating Action Button -->
+  <a href="#top" class="btn btn-accent btn-fab floating-page-fab" aria-label="Volver arriba">
+    <span class="material-icons" aria-hidden="true">keyboard_arrow_up</span>
+  </a>
+
+  <!-- Footer -->
+  <footer class="mdl-footer border-top py-4 mt-5">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2 small text-secondary pe-5">
+      <span>MDL para Bootstrap 5 — Galería de componentes (CDN)</span>
+      <span>Primary: <code>--mdl-primary</code> · Accent: <code>--mdl-accent</code></span>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5.3 JS Bundle via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Reusable MDL Ripple & Snackbar JS -->
+  <script src="./mdl-bootstrap.js"></script>
+  <!-- Gallery Controls -->
+  <script src="./gallery.js"></script>
+</body>
+</html>

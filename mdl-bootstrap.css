@@ -1,0 +1,1313 @@
+/* ==========================================================================
+   MDL for Bootstrap 5 — Material Design Lite Theme Layer
+   Classic Indigo (#3F51B5) + Pink (#FF4081) Material Design aesthetic
+   built cleanly over Bootstrap 5.3 CSS Custom Properties.
+   Supports Light & Dark themes via data-bs-theme="dark" or data-theme="dark"
+   (plus "auto" following prefers-color-scheme).
+   ========================================================================== */
+
+:root,
+[data-bs-theme="light"],
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Tier 1 & 2: Material Design Indigo + Pink Palette */
+  --mdl-primary: #3f51b5;          /* Indigo 500 */
+  --mdl-primary-rgb: 63, 81, 181;
+  --mdl-primary-dark: #303f9f;     /* Indigo 700 */
+  --mdl-primary-light: #7986cb;    /* Indigo 300 */
+  --mdl-primary-subtle: #e8eaf6;   /* Indigo 50 */
+  --mdl-primary-text: var(--mdl-primary);
+
+  --mdl-accent: #ff4081;           /* Pink A200 */
+  --mdl-accent-rgb: 255, 64, 129;
+  --mdl-accent-dark: #f50057;      /* Pink A400 */
+  --mdl-accent-light: #ff80ab;     /* Pink A100 */
+  --mdl-accent-subtle: #fce4ec;    /* Pink 50 */
+  --mdl-accent-text: var(--mdl-accent);
+
+  /* Surfaces & Text (Light) */
+  --mdl-bg: #fafafa;
+  --mdl-surface: #ffffff;
+  --mdl-surface-elevated: #ffffff;
+  --mdl-surface-muted: #f5f5f5;
+  --mdl-surface-hover: #eeeeee;
+  --mdl-code-bg: #ececec;
+  --mdl-code-color: #37474f;
+  --mdl-text-primary: rgba(0, 0, 0, 0.87);
+  --mdl-text-secondary: rgba(0, 0, 0, 0.54);
+  --mdl-text-disabled: rgba(0, 0, 0, 0.38);
+  --mdl-divider: rgba(0, 0, 0, 0.12);
+  --mdl-input-border: rgba(0, 0, 0, 0.24);
+  --mdl-control-border: rgba(0, 0, 0, 0.54);
+  --mdl-hover-overlay: rgba(158, 158, 158, 0.2);
+  --mdl-active-overlay: rgba(158, 158, 158, 0.35);
+  --mdl-disabled-bg: rgba(0, 0, 0, 0.12);
+  --mdl-disabled-color: rgba(0, 0, 0, 0.26);
+  --mdl-chip-bg: #dedede;
+  --mdl-fab-plain-bg: #eeeeee;
+  --mdl-fab-plain-hover: #e0e0e0;
+  --mdl-row-selected: var(--mdl-primary-subtle);
+  --mdl-drawer-active-bg: var(--mdl-primary-subtle);
+  --mdl-alert-primary-bg: var(--mdl-primary-subtle);
+  --mdl-alert-primary-color: var(--mdl-primary-dark);
+  --mdl-alert-accent-bg: var(--mdl-accent-subtle);
+  --mdl-alert-accent-color: #ad1457;
+  --mdl-snackbar-bg: #323232;
+  --mdl-snackbar-color: #ffffff;
+  --mdl-snackbar-action-color: var(--mdl-accent-light);
+  --mdl-appbar-bg: var(--mdl-primary);
+  --mdl-appbar-tabs-bg: var(--mdl-primary-dark);
+
+  /* Classic Material Design 1 Elevation Shadows */
+  --mdl-shadow-2dp:
+    0 2px 2px 0 rgba(0, 0, 0, 0.14),
+    0 3px 1px -2px rgba(0, 0, 0, 0.2),
+    0 1px 5px 0 rgba(0, 0, 0, 0.12);
+  --mdl-shadow-3dp:
+    0 3px 4px 0 rgba(0, 0, 0, 0.14),
+    0 3px 3px -2px rgba(0, 0, 0, 0.2),
+    0 1px 8px 0 rgba(0, 0, 0, 0.12);
+  --mdl-shadow-4dp:
+    0 4px 5px 0 rgba(0, 0, 0, 0.14),
+    0 1px 10px 0 rgba(0, 0, 0, 0.12),
+    0 2px 4px -1px rgba(0, 0, 0, 0.2);
+  --mdl-shadow-6dp:
+    0 6px 10px 0 rgba(0, 0, 0, 0.14),
+    0 1px 18px 0 rgba(0, 0, 0, 0.12),
+    0 3px 5px -1px rgba(0, 0, 0, 0.2);
+  --mdl-shadow-8dp:
+    0 8px 10px 1px rgba(0, 0, 0, 0.14),
+    0 3px 14px 2px rgba(0, 0, 0, 0.12),
+    0 5px 5px -3px rgba(0, 0, 0, 0.2);
+  --mdl-shadow-16dp:
+    0 16px 24px 2px rgba(0, 0, 0, 0.14),
+    0 6px 30px 5px rgba(0, 0, 0, 0.12),
+    0 8px 10px -5px rgba(0, 0, 0, 0.2);
+
+  /* Motion */
+  --mdl-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --mdl-duration: 0.2s;
+
+  /* Bootstrap 5 Token Overrides */
+  --bs-primary: var(--mdl-primary);
+  --bs-primary-rgb: var(--mdl-primary-rgb);
+  --bs-secondary: #607d8b;
+  --bs-secondary-rgb: 96, 125, 139;
+  --bs-success: #4caf50;
+  --bs-success-rgb: 76, 175, 80;
+  --bs-info: #00bcd4;
+  --bs-info-rgb: 0, 188, 212;
+  --bs-warning: #ff9800;
+  --bs-warning-rgb: 255, 152, 0;
+  --bs-danger: #f44336;
+  --bs-danger-rgb: 244, 67, 54;
+
+  --bs-body-font-family: "Roboto", "Helvetica", "Arial", sans-serif;
+  --bs-body-color: var(--mdl-text-primary);
+  --bs-body-bg: var(--mdl-bg);
+  --bs-emphasis-color: var(--mdl-text-primary);
+  --bs-secondary-color: var(--mdl-text-secondary);
+  --bs-tertiary-bg: var(--mdl-surface-muted);
+  --bs-border-color: var(--mdl-divider);
+  --bs-border-radius: 2px;
+  --bs-border-radius-sm: 2px;
+  --bs-border-radius-lg: 2px;
+  --bs-link-color: var(--mdl-primary-text);
+  --bs-link-hover-color: var(--mdl-primary-dark);
+  --bs-focus-ring-color: rgba(var(--mdl-primary-rgb), 0.25);
+}
+
+/* Dark Theme Tokens — supports Bootstrap's data-bs-theme="dark" & custom data-theme="dark" */
+[data-bs-theme="dark"],
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --mdl-primary-text: var(--mdl-primary-light);
+  --mdl-accent-text: var(--mdl-accent-light);
+
+  /* Material Design Dark Surfaces */
+  --mdl-bg: #121212;
+  --mdl-surface: #1e1e1e;
+  --mdl-surface-elevated: #272727;
+  --mdl-surface-muted: #181818;
+  --mdl-surface-hover: #2c2c2c;
+  --mdl-code-bg: #16181d;
+  --mdl-code-color: #cfd8dc;
+  --mdl-text-primary: rgba(255, 255, 255, 0.87);
+  --mdl-text-secondary: rgba(255, 255, 255, 0.65);
+  --mdl-text-disabled: rgba(255, 255, 255, 0.38);
+  --mdl-divider: rgba(255, 255, 255, 0.12);
+  --mdl-input-border: rgba(255, 255, 255, 0.3);
+  --mdl-control-border: rgba(255, 255, 255, 0.58);
+  --mdl-hover-overlay: rgba(255, 255, 255, 0.1);
+  --mdl-active-overlay: rgba(255, 255, 255, 0.18);
+  --mdl-disabled-bg: rgba(255, 255, 255, 0.12);
+  --mdl-disabled-color: rgba(255, 255, 255, 0.32);
+  --mdl-chip-bg: #2f2f2f;
+  --mdl-fab-plain-bg: #2f2f2f;
+  --mdl-fab-plain-hover: #3c3c3c;
+  --mdl-row-selected: rgba(var(--mdl-primary-rgb), 0.26);
+  --mdl-drawer-active-bg: rgba(var(--mdl-primary-rgb), 0.24);
+  --mdl-alert-primary-bg: rgba(var(--mdl-primary-rgb), 0.2);
+  --mdl-alert-primary-color: #c5cae9;
+  --mdl-alert-accent-bg: rgba(var(--mdl-accent-rgb), 0.18);
+  --mdl-alert-accent-color: #f8bbd0;
+  --mdl-snackbar-bg: #e6e6e6;
+  --mdl-snackbar-color: #121212;
+  --mdl-snackbar-action-color: var(--mdl-primary-dark);
+  --mdl-appbar-bg: var(--mdl-primary-dark);
+  --mdl-appbar-tabs-bg: #1c2246;
+
+  /* Deeper Material Dark Shadows */
+  --mdl-shadow-2dp:
+    0 2px 4px 0 rgba(0, 0, 0, 0.45),
+    0 1px 6px 0 rgba(0, 0, 0, 0.35);
+  --mdl-shadow-3dp:
+    0 3px 6px 0 rgba(0, 0, 0, 0.5),
+    0 1px 10px 0 rgba(0, 0, 0, 0.38);
+  --mdl-shadow-4dp:
+    0 4px 8px 0 rgba(0, 0, 0, 0.55),
+    0 2px 12px 0 rgba(0, 0, 0, 0.42);
+  --mdl-shadow-6dp:
+    0 6px 12px 0 rgba(0, 0, 0, 0.6),
+    0 2px 18px 0 rgba(0, 0, 0, 0.45);
+  --mdl-shadow-8dp:
+    0 8px 16px 1px rgba(0, 0, 0, 0.65),
+    0 3px 18px 2px rgba(0, 0, 0, 0.48);
+  --mdl-shadow-16dp:
+    0 16px 28px 2px rgba(0, 0, 0, 0.72),
+    0 6px 32px 5px rgba(0, 0, 0, 0.55);
+
+  /* Bootstrap 5.3 Dark Overrides */
+  --bs-body-color: var(--mdl-text-primary);
+  --bs-body-bg: var(--mdl-bg);
+  --bs-emphasis-color: #ffffff;
+  --bs-secondary-color: var(--mdl-text-secondary);
+  --bs-tertiary-bg: var(--mdl-surface-muted);
+  --bs-border-color: var(--mdl-divider);
+  --bs-link-color: var(--mdl-primary-text);
+  --bs-link-hover-color: #c5cae9;
+  --bs-table-color: var(--mdl-text-primary);
+  --bs-table-bg: var(--mdl-surface);
+  --bs-table-border-color: var(--mdl-divider);
+}
+
+/* Optional Auto Mode: follows OS prefers-color-scheme when data-bs-theme="auto" or data-theme="auto" */
+@media (prefers-color-scheme: dark) {
+  [data-bs-theme="auto"],
+  [data-theme="auto"] {
+    color-scheme: dark;
+
+    --mdl-primary-text: var(--mdl-primary-light);
+    --mdl-accent-text: var(--mdl-accent-light);
+
+    --mdl-bg: #121212;
+    --mdl-surface: #1e1e1e;
+    --mdl-surface-elevated: #272727;
+    --mdl-surface-muted: #181818;
+    --mdl-surface-hover: #2c2c2c;
+    --mdl-code-bg: #16181d;
+    --mdl-code-color: #cfd8dc;
+    --mdl-text-primary: rgba(255, 255, 255, 0.87);
+    --mdl-text-secondary: rgba(255, 255, 255, 0.65);
+    --mdl-text-disabled: rgba(255, 255, 255, 0.38);
+    --mdl-divider: rgba(255, 255, 255, 0.12);
+    --mdl-input-border: rgba(255, 255, 255, 0.3);
+    --mdl-control-border: rgba(255, 255, 255, 0.58);
+    --mdl-hover-overlay: rgba(255, 255, 255, 0.1);
+    --mdl-active-overlay: rgba(255, 255, 255, 0.18);
+    --mdl-disabled-bg: rgba(255, 255, 255, 0.12);
+    --mdl-disabled-color: rgba(255, 255, 255, 0.32);
+    --mdl-chip-bg: #2f2f2f;
+    --mdl-fab-plain-bg: #2f2f2f;
+    --mdl-fab-plain-hover: #3c3c3c;
+    --mdl-row-selected: rgba(var(--mdl-primary-rgb), 0.26);
+    --mdl-drawer-active-bg: rgba(var(--mdl-primary-rgb), 0.24);
+    --mdl-alert-primary-bg: rgba(var(--mdl-primary-rgb), 0.2);
+    --mdl-alert-primary-color: #c5cae9;
+    --mdl-alert-accent-bg: rgba(var(--mdl-accent-rgb), 0.18);
+    --mdl-alert-accent-color: #f8bbd0;
+    --mdl-snackbar-bg: #e6e6e6;
+    --mdl-snackbar-color: #121212;
+    --mdl-snackbar-action-color: var(--mdl-primary-dark);
+    --mdl-appbar-bg: var(--mdl-primary-dark);
+    --mdl-appbar-tabs-bg: #1c2246;
+
+    --mdl-shadow-2dp: 0 2px 4px 0 rgba(0, 0, 0, 0.45), 0 1px 6px 0 rgba(0, 0, 0, 0.35);
+    --mdl-shadow-3dp: 0 3px 6px 0 rgba(0, 0, 0, 0.5), 0 1px 10px 0 rgba(0, 0, 0, 0.38);
+    --mdl-shadow-4dp: 0 4px 8px 0 rgba(0, 0, 0, 0.55), 0 2px 12px 0 rgba(0, 0, 0, 0.42);
+    --mdl-shadow-6dp: 0 6px 12px 0 rgba(0, 0, 0, 0.6), 0 2px 18px 0 rgba(0, 0, 0, 0.45);
+    --mdl-shadow-8dp: 0 8px 16px 1px rgba(0, 0, 0, 0.65), 0 3px 18px 2px rgba(0, 0, 0, 0.48);
+    --mdl-shadow-16dp: 0 16px 28px 2px rgba(0, 0, 0, 0.72), 0 6px 32px 5px rgba(0, 0, 0, 0.55);
+
+    --bs-body-color: var(--mdl-text-primary);
+    --bs-body-bg: var(--mdl-bg);
+    --bs-emphasis-color: #ffffff;
+    --bs-secondary-color: var(--mdl-text-secondary);
+    --bs-tertiary-bg: var(--mdl-surface-muted);
+    --bs-border-color: var(--mdl-divider);
+    --bs-link-color: var(--mdl-primary-text);
+    --bs-link-hover-color: #c5cae9;
+    --bs-table-color: var(--mdl-text-primary);
+    --bs-table-bg: var(--mdl-surface);
+    --bs-table-border-color: var(--mdl-divider);
+  }
+}
+
+/* Base Typography & Native Form Accent */
+body {
+  font-family: var(--bs-body-font-family);
+  background-color: var(--mdl-bg);
+  color: var(--mdl-text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  accent-color: var(--mdl-primary-text);
+}
+
+/* Accessible Focus Indicators */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--mdl-accent);
+  outline-offset: 2px;
+}
+
+/* Elevation Utility Classes */
+.mdl-shadow-2dp { box-shadow: var(--mdl-shadow-2dp); }
+.mdl-shadow-3dp { box-shadow: var(--mdl-shadow-3dp); }
+.mdl-shadow-4dp { box-shadow: var(--mdl-shadow-4dp); }
+.mdl-shadow-6dp { box-shadow: var(--mdl-shadow-6dp); }
+.mdl-shadow-8dp { box-shadow: var(--mdl-shadow-8dp); }
+.mdl-shadow-16dp { box-shadow: var(--mdl-shadow-16dp); }
+
+/* Color Utilities for Primary & Accent */
+.bg-accent {
+  background-color: var(--mdl-accent) !important;
+  color: #ffffff !important;
+}
+
+.text-primary {
+  color: var(--mdl-primary-text) !important;
+}
+
+.text-accent {
+  color: var(--mdl-accent-text) !important;
+}
+
+/* ==========================================================================
+   1. App Bar / Navbar & Drawer (Offcanvas)
+   ========================================================================== */
+
+.mdl-appbar {
+  background-color: var(--mdl-appbar-bg);
+  color: #ffffff;
+  box-shadow: var(--mdl-shadow-4dp);
+  z-index: 1030;
+}
+
+.mdl-appbar .navbar-brand {
+  color: #ffffff;
+  font-weight: 500;
+  font-size: 1.25rem;
+  letter-spacing: 0.02em;
+}
+
+.mdl-appbar .nav-link {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding-inline: 1rem;
+  transition: color var(--mdl-duration) var(--mdl-ease);
+}
+
+.mdl-appbar .nav-link:hover,
+.mdl-appbar .nav-link:focus-visible,
+.mdl-appbar .nav-link.active {
+  color: #ffffff;
+}
+
+/* Sub-header Tabs Bar (like MDL documentation bar) */
+.mdl-appbar-tabs {
+  background-color: var(--mdl-appbar-tabs-bg);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.mdl-appbar-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.mdl-appbar-tabs .nav-link {
+  position: relative;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding-block: 0.875rem;
+  padding-inline: 1.25rem;
+  border: 0;
+  border-radius: 0;
+  white-space: nowrap;
+}
+
+.mdl-appbar-tabs .nav-link::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: 3px;
+  background-color: var(--mdl-accent);
+  transform: scaleX(0);
+  transition: transform var(--mdl-duration) var(--mdl-ease);
+}
+
+.mdl-appbar-tabs .nav-link:hover,
+.mdl-appbar-tabs .nav-link.active {
+  color: #ffffff;
+}
+
+.mdl-appbar-tabs .nav-link.active::after {
+  transform: scaleX(1);
+}
+
+/* Material Drawer via Bootstrap Offcanvas */
+.offcanvas.mdl-drawer {
+  border: 0;
+  background-color: var(--mdl-surface-elevated);
+  color: var(--mdl-text-primary);
+  box-shadow: var(--mdl-shadow-16dp);
+  max-inline-size: 280px;
+}
+
+.mdl-drawer .offcanvas-header {
+  background-color: var(--mdl-appbar-bg);
+  color: #ffffff;
+  min-block-size: 64px;
+}
+
+.mdl-drawer .list-group-item {
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  color: var(--mdl-text-primary);
+  font-weight: 500;
+  font-size: 0.9rem;
+  padding-block: 0.75rem;
+  padding-inline: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  transition: background-color var(--mdl-duration) var(--mdl-ease);
+}
+
+.mdl-drawer .list-group-item:hover {
+  background-color: var(--mdl-hover-overlay);
+}
+
+.mdl-drawer .list-group-item.active {
+  background-color: var(--mdl-drawer-active-bg);
+  color: var(--mdl-primary-text);
+}
+
+/* ==========================================================================
+   2. Buttons, FABs & Ripple Effect
+   ========================================================================== */
+
+.btn {
+  position: relative;
+  overflow: hidden;
+  border: 0;
+  border-radius: 2px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  min-block-size: 36px;
+  padding-block: 0.5rem;
+  padding-inline: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition:
+    box-shadow var(--mdl-duration) var(--mdl-ease),
+    background-color var(--mdl-duration) var(--mdl-ease),
+    color var(--mdl-duration) var(--mdl-ease);
+}
+
+/* Raised Buttons */
+.btn-primary,
+.btn-accent,
+.btn-secondary,
+.btn-success,
+.btn-danger,
+.btn-warning,
+.btn-light,
+.btn-dark,
+.btn-mdl-raised {
+  box-shadow: var(--mdl-shadow-2dp);
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--mdl-primary);
+  --bs-btn-hover-bg: var(--mdl-primary-dark);
+  --bs-btn-active-bg: var(--mdl-primary-dark);
+  --bs-btn-disabled-bg: var(--mdl-disabled-bg);
+  --bs-btn-disabled-color: var(--mdl-disabled-color);
+  color: #ffffff;
+}
+
+.btn-accent {
+  --bs-btn-color: #ffffff;
+  --bs-btn-bg: var(--mdl-accent);
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: var(--mdl-accent-dark);
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-bg: var(--mdl-accent-dark);
+  --bs-btn-disabled-bg: var(--mdl-disabled-bg);
+  --bs-btn-disabled-color: var(--mdl-disabled-color);
+  background-color: var(--mdl-accent);
+  color: #ffffff;
+}
+
+.btn-light {
+  --bs-btn-bg: var(--mdl-hover-overlay);
+  --bs-btn-hover-bg: var(--mdl-active-overlay);
+  --bs-btn-active-bg: var(--mdl-active-overlay);
+  --bs-btn-color: var(--mdl-text-primary);
+  --bs-btn-hover-color: var(--mdl-text-primary);
+  --bs-btn-active-color: var(--mdl-text-primary);
+  --bs-btn-disabled-bg: var(--mdl-disabled-bg);
+  --bs-btn-disabled-color: var(--mdl-disabled-color);
+  background-color: var(--mdl-hover-overlay);
+  color: var(--mdl-text-primary);
+}
+
+:where(.btn-primary, .btn-accent, .btn-secondary, .btn-success, .btn-danger, .btn-light, .btn-mdl-raised):hover:not(:disabled, .disabled) {
+  box-shadow: var(--mdl-shadow-4dp);
+}
+
+:where(.btn-primary, .btn-accent, .btn-secondary, .btn-success, .btn-danger, .btn-light, .btn-mdl-raised):active:not(:disabled, .disabled) {
+  box-shadow: var(--mdl-shadow-6dp);
+}
+
+.btn:disabled,
+.btn.disabled {
+  box-shadow: none;
+  opacity: 1;
+  background-color: var(--mdl-disabled-bg);
+  color: var(--mdl-disabled-color);
+}
+
+/* Flat Buttons (MDL action buttons) */
+.btn-flat {
+  --bs-btn-color: var(--mdl-text-primary);
+  --bs-btn-hover-color: var(--mdl-text-primary);
+  --bs-btn-active-color: var(--mdl-text-primary);
+  background-color: transparent;
+  color: var(--mdl-text-primary);
+  box-shadow: none;
+}
+
+.btn-flat:hover:not(:disabled, .disabled) {
+  background-color: var(--mdl-hover-overlay);
+  color: var(--mdl-text-primary);
+}
+
+.btn-flat:active:not(:disabled, .disabled) {
+  background-color: var(--mdl-active-overlay);
+}
+
+.btn-flat-primary {
+  --bs-btn-color: var(--mdl-primary-text);
+  --bs-btn-hover-color: var(--mdl-primary-text);
+  --bs-btn-active-color: var(--mdl-primary-text);
+  color: var(--mdl-primary-text);
+}
+
+.btn-flat-primary:hover:not(:disabled, .disabled) {
+  background-color: rgba(var(--mdl-primary-rgb), 0.14);
+  color: var(--mdl-primary-text);
+}
+
+.btn-flat-accent {
+  --bs-btn-color: var(--mdl-accent-text);
+  --bs-btn-hover-color: var(--mdl-accent-text);
+  --bs-btn-active-color: var(--mdl-accent-text);
+  color: var(--mdl-accent-text);
+}
+
+.btn-flat-accent:hover:not(:disabled, .disabled) {
+  background-color: rgba(var(--mdl-accent-rgb), 0.14);
+  color: var(--mdl-accent-text);
+}
+
+.btn-flat:disabled,
+.btn-flat.disabled {
+  background-color: transparent;
+  color: var(--mdl-disabled-color);
+}
+
+/* Floating Action Buttons (FABs) */
+.btn-fab {
+  border-radius: 50%;
+  inline-size: 56px;
+  block-size: 56px;
+  min-block-size: 56px;
+  padding: 0;
+  box-shadow: var(--mdl-shadow-4dp);
+}
+
+.btn-fab .material-icons {
+  font-size: 24px;
+  line-height: 1;
+}
+
+.btn-fab:hover:not(:disabled, .disabled) {
+  box-shadow: var(--mdl-shadow-6dp);
+}
+
+.btn-fab:active:not(:disabled, .disabled) {
+  box-shadow: var(--mdl-shadow-8dp);
+}
+
+.btn-fab-mini {
+  inline-size: 40px;
+  block-size: 40px;
+  min-block-size: 40px;
+}
+
+.btn-fab-mini .material-icons {
+  font-size: 20px;
+}
+
+.btn-fab-plain {
+  background-color: var(--mdl-fab-plain-bg);
+  color: var(--mdl-text-primary);
+}
+
+.btn-fab-plain:hover:not(:disabled, .disabled) {
+  background-color: var(--mdl-fab-plain-hover);
+  color: var(--mdl-text-primary);
+}
+
+.btn-fab:disabled,
+.btn-fab.disabled {
+  background-color: var(--mdl-disabled-bg);
+  color: var(--mdl-disabled-color);
+  box-shadow: none;
+}
+
+/* Circular Icon Buttons */
+.btn-icon {
+  border-radius: 50%;
+  inline-size: 36px;
+  block-size: 36px;
+  min-block-size: 36px;
+  padding: 0;
+  background-color: transparent;
+  color: inherit;
+  box-shadow: none;
+}
+
+.btn-icon:hover:not(:disabled, .disabled) {
+  background-color: var(--mdl-hover-overlay);
+}
+
+.btn-icon-light:hover:not(:disabled, .disabled) {
+  background-color: rgba(255, 255, 255, 0.16);
+}
+
+/* Ripple Wave Element (created by mdl-bootstrap.js) */
+.mdl-ripple-wave {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  background-color: currentColor;
+  opacity: 0.28;
+  pointer-events: none;
+  animation: mdl-ripple-expand 0.55s var(--mdl-ease) forwards;
+}
+
+@keyframes mdl-ripple-expand {
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   3. Cards (MDL Paper Style)
+   ========================================================================== */
+
+.card {
+  border: 0;
+  border-radius: 2px;
+  background-color: var(--mdl-surface);
+  color: var(--mdl-text-primary);
+  box-shadow: var(--mdl-shadow-2dp);
+  overflow: hidden;
+  transition: box-shadow var(--mdl-duration) var(--mdl-ease);
+}
+
+.card.mdl-card-hover:hover {
+  box-shadow: var(--mdl-shadow-6dp);
+}
+
+.card-header {
+  background-color: transparent;
+  border-bottom: 1px solid var(--mdl-divider);
+  padding: 1rem 1rem 0.75rem;
+  font-weight: 500;
+}
+
+.card-body {
+  padding: 1rem;
+  color: var(--mdl-text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.card-title {
+  color: var(--mdl-text-primary);
+  font-weight: 400;
+  font-size: 1.5rem;
+  margin-block-end: 0.5rem;
+}
+
+.card-footer {
+  background-color: transparent;
+  border-top: 1px solid var(--mdl-divider);
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* MDL Signature Media Hero Header inside Cards */
+.mdl-card-media {
+  position: relative;
+  min-block-size: 176px;
+  padding: 1rem;
+  display: flex;
+  align-items: flex-end;
+  color: #ffffff;
+  background-size: cover;
+  background-position: center;
+}
+
+.mdl-card-media-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 300;
+  line-height: 1.25;
+  color: #ffffff;
+  z-index: 1;
+}
+
+.mdl-card-menu {
+  position: absolute;
+  inset-block-start: 0.75rem;
+  inset-inline-end: 0.75rem;
+  z-index: 2;
+  color: #ffffff;
+}
+
+/* Image Card Scrim */
+.mdl-card-image {
+  position: relative;
+  min-block-size: 256px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  color: #ffffff;
+}
+
+.mdl-card-image-scrim {
+  background: rgba(0, 0, 0, 0.36);
+  padding: 1rem;
+  backdrop-filter: blur(2px);
+}
+
+/* Event Card (Full Colored Surface) */
+.mdl-card-event {
+  background-color: var(--mdl-primary);
+  color: #ffffff;
+}
+
+.mdl-card-event .card-body {
+  color: #ffffff;
+}
+
+.mdl-card-event .card-footer {
+  border-top-color: rgba(255, 255, 255, 0.2);
+}
+
+.mdl-card-event .btn-flat {
+  --bs-btn-color: #ffffff;
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-active-color: #ffffff;
+  color: #ffffff;
+}
+
+.mdl-card-event .btn-flat:hover:not(:disabled, .disabled),
+.mdl-card-event .btn-flat:active:not(:disabled, .disabled),
+.mdl-card-event .btn-flat:focus-visible {
+  background-color: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   4. Forms, Material Underlined Textfields & Controls
+   ========================================================================== */
+
+/* MDL Floating Underlined Input */
+.mdl-textfield {
+  position: relative;
+  padding-block-start: 1.25rem;
+  margin-block-end: 1.25rem;
+}
+
+.mdl-textfield .form-control,
+.mdl-textfield .form-select {
+  border: 0;
+  border-bottom: 1px solid var(--mdl-input-border);
+  border-radius: 0;
+  background-color: transparent;
+  padding-block: 0.375rem;
+  padding-inline: 0;
+  font-size: max(1rem, 1em);
+  min-block-size: 40px;
+  color: var(--mdl-text-primary);
+  box-shadow: none;
+  transition: border-color var(--mdl-duration) var(--mdl-ease);
+}
+
+.mdl-textfield .form-select {
+  padding-inline-end: 2rem;
+  background-position: right 0.25rem center;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.mdl-textfield .form-select::picker-icon {
+  display: none;
+}
+
+.mdl-textfield .form-select option {
+  background-color: var(--mdl-surface-elevated);
+  color: var(--mdl-text-primary);
+}
+
+.mdl-textfield .form-control:focus,
+.mdl-textfield .form-select:focus {
+  border-bottom-color: var(--mdl-input-border);
+  box-shadow: none;
+  background-color: transparent;
+  color: var(--mdl-text-primary);
+}
+
+.mdl-textfield .form-control:focus-visible,
+.mdl-textfield .form-select:focus-visible {
+  outline: none;
+}
+
+.mdl-textfield .mdl-label {
+  position: absolute;
+  inset-block-start: 1.65rem;
+  inset-inline-start: 0;
+  color: var(--mdl-text-secondary);
+  font-size: 1rem;
+  pointer-events: none;
+  transform-origin: left top;
+  transition:
+    transform var(--mdl-duration) var(--mdl-ease),
+    color var(--mdl-duration) var(--mdl-ease);
+}
+
+/* Float label on focus, non-empty, or select */
+.mdl-textfield:has(.form-control:focus) .mdl-label,
+.mdl-textfield:has(.form-control:not(:placeholder-shown)) .mdl-label,
+.mdl-textfield:has(.form-select) .mdl-label,
+.mdl-textfield.is-dirty .mdl-label {
+  transform: translateY(-1.35rem) scale(0.75);
+}
+
+.mdl-textfield:has(.form-control:focus) .mdl-label,
+.mdl-textfield:has(.form-select:focus) .mdl-label {
+  color: var(--mdl-primary-text);
+}
+
+/* Animated center-out underline bar */
+.mdl-textfield .mdl-bar {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+}
+
+.mdl-textfield .mdl-bar::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: 2px;
+  background-color: var(--mdl-primary-text);
+  transform: scaleX(0);
+  transition: transform var(--mdl-duration) var(--mdl-ease);
+}
+
+.mdl-textfield:has(.form-control:focus) .mdl-bar::after,
+.mdl-textfield:has(.form-select:focus) .mdl-bar::after {
+  transform: scaleX(1);
+}
+
+/* Validation state using :user-invalid (non-intrusive) or explicit .is-invalid */
+.mdl-textfield:has(.form-control:user-invalid) .mdl-label,
+.mdl-textfield:has(.form-control.is-invalid) .mdl-label {
+  color: var(--bs-danger);
+}
+
+.mdl-textfield:has(.form-control:user-invalid) .mdl-bar::after,
+.mdl-textfield:has(.form-control.is-invalid) .mdl-bar::after {
+  background-color: var(--bs-danger);
+  transform: scaleX(1);
+}
+
+.mdl-helper {
+  display: block;
+  margin-block-start: 0.25rem;
+  font-size: 0.75rem;
+  color: var(--mdl-text-secondary);
+}
+
+.mdl-error {
+  display: none;
+  margin-block-start: 0.25rem;
+  font-size: 0.75rem;
+  color: var(--bs-danger);
+}
+
+.mdl-textfield:has(.form-control:user-invalid) .mdl-error,
+.mdl-textfield:has(.form-control.is-invalid) .mdl-error {
+  display: block;
+}
+
+/* Standard Bootstrap Form Controls (when not using .mdl-textfield) */
+.form-control:not(.mdl-textfield .form-control),
+.form-select:not(.mdl-textfield .form-select) {
+  border-radius: 2px;
+  border-color: var(--mdl-input-border);
+  background-color: var(--mdl-surface);
+  color: var(--mdl-text-primary);
+  font-size: max(1rem, 1em);
+  min-block-size: 44px;
+}
+
+.form-control:not(.mdl-textfield .form-control):focus,
+.form-select:not(.mdl-textfield .form-select):focus {
+  border-color: var(--mdl-primary-text);
+  box-shadow: 0 0 0 0.2rem rgba(var(--mdl-primary-rgb), 0.22);
+}
+
+/* Checkboxes, Radios & Switches */
+.form-check-label {
+  color: var(--mdl-text-primary);
+}
+
+.form-check-input {
+  border: 2px solid var(--mdl-control-border);
+  background-color: transparent;
+  cursor: pointer;
+  transition:
+    background-color var(--mdl-duration) var(--mdl-ease),
+    border-color var(--mdl-duration) var(--mdl-ease);
+}
+
+.form-check-input:checked {
+  background-color: var(--mdl-primary);
+  border-color: var(--mdl-primary);
+}
+
+.form-check-accent .form-check-input:checked {
+  background-color: var(--mdl-accent);
+  border-color: var(--mdl-accent);
+}
+
+.form-check-input:focus {
+  box-shadow: 0 0 0 0.25rem rgba(var(--mdl-primary-rgb), 0.24);
+}
+
+/* Material Switch */
+.form-switch {
+  padding-inline-start: 3.1rem;
+}
+
+.form-switch .form-check-input {
+  inline-size: 2.4rem;
+  block-size: 1.15rem;
+  margin-inline-start: -3.1rem;
+  border: 0;
+  background-color: var(--mdl-input-border);
+}
+
+.form-switch .form-check-input:checked {
+  background-color: var(--mdl-primary-light);
+}
+
+.form-switch.form-check-accent .form-check-input:checked {
+  background-color: var(--mdl-accent-light);
+}
+
+/* Material Range Slider */
+.form-range::-webkit-slider-runnable-track {
+  background-color: var(--mdl-divider);
+}
+
+.form-range::-moz-range-track {
+  background-color: var(--mdl-divider);
+}
+
+.form-range::-webkit-slider-thumb {
+  background-color: var(--mdl-primary-text);
+  box-shadow: var(--mdl-shadow-2dp);
+}
+
+.form-range::-moz-range-thumb {
+  background-color: var(--mdl-primary-text);
+  box-shadow: var(--mdl-shadow-2dp);
+}
+
+.form-range-accent::-webkit-slider-thumb {
+  background-color: var(--mdl-accent);
+}
+
+.form-range-accent::-moz-range-thumb {
+  background-color: var(--mdl-accent);
+}
+
+/* ==========================================================================
+   5. Tabs (Material Bottom Indicator)
+   ========================================================================== */
+
+.nav-tabs.mdl-tabs {
+  border-bottom: 1px solid var(--mdl-divider);
+  gap: 0.25rem;
+}
+
+.nav-tabs.mdl-tabs .nav-link {
+  position: relative;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  color: var(--mdl-text-secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding-block: 0.875rem;
+  padding-inline: 1.25rem;
+}
+
+.nav-tabs.mdl-tabs .nav-link::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: 2px;
+  background-color: var(--mdl-primary-text);
+  transform: scaleX(0);
+  transition: transform var(--mdl-duration) var(--mdl-ease);
+}
+
+.nav-tabs.mdl-tabs .nav-link:hover {
+  color: var(--mdl-text-primary);
+}
+
+.nav-tabs.mdl-tabs .nav-link.active {
+  color: var(--mdl-primary-text);
+  background-color: transparent;
+}
+
+.nav-tabs.mdl-tabs .nav-link.active::after {
+  transform: scaleX(1);
+}
+
+/* ==========================================================================
+   6. Data Tables (MDL Table)
+   ========================================================================== */
+
+.mdl-table-card {
+  background-color: var(--mdl-surface);
+  border-radius: 2px;
+  box-shadow: var(--mdl-shadow-2dp);
+  overflow: hidden;
+}
+
+.mdl-table-card .table-responsive {
+  overflow-y: hidden;
+}
+
+.table.mdl-table {
+  margin-block-end: 0;
+  font-size: 0.875rem;
+  --bs-table-bg: var(--mdl-surface);
+  --bs-table-color: var(--mdl-text-primary);
+  background-color: var(--mdl-surface);
+}
+
+.table.mdl-table thead th {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--mdl-text-secondary);
+  border-bottom: 1px solid var(--mdl-divider);
+  padding-block: 0.875rem;
+  padding-inline: 1.25rem;
+  vertical-align: middle;
+}
+
+.table.mdl-table tbody td {
+  padding-block: 0.875rem;
+  padding-inline: 1.25rem;
+  border-bottom: 1px solid var(--mdl-divider);
+  color: var(--mdl-text-primary);
+  vertical-align: middle;
+  transition: background-color var(--mdl-duration) var(--mdl-ease);
+}
+
+.table.mdl-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table.mdl-table tbody tr:hover > td {
+  --bs-table-bg: var(--mdl-surface-hover);
+}
+
+.table.mdl-table tbody tr:has(input[type="checkbox"]:checked) > td {
+  --bs-table-bg: var(--mdl-row-selected);
+}
+
+/* ==========================================================================
+   7. Chips, Badges, Progress & Spinners
+   ========================================================================== */
+
+.mdl-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  block-size: 32px;
+  padding-inline: 0.75rem;
+  border-radius: 16px;
+  background-color: var(--mdl-chip-bg);
+  color: var(--mdl-text-primary);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.mdl-chip-has-contact {
+  padding-inline-start: 0;
+}
+
+.mdl-chip-contact {
+  inline-size: 32px;
+  block-size: 32px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #ffffff;
+  background-color: var(--mdl-primary);
+}
+
+.mdl-chip-delete {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  margin-inline-end: -0.25rem;
+  color: var(--mdl-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.mdl-chip-delete:hover {
+  color: var(--mdl-text-primary);
+}
+
+/* Notification Badge */
+.mdl-badge-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  color: var(--mdl-text-primary);
+}
+
+.mdl-badge-dot {
+  position: absolute;
+  inset-block-start: -8px;
+  inset-inline-end: -10px;
+  min-inline-size: 20px;
+  block-size: 20px;
+  padding-inline: 5px;
+  border-radius: 999px;
+  background-color: var(--mdl-accent);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Linear Progress Bar */
+.progress.mdl-progress {
+  block-size: 4px;
+  border-radius: 0;
+  background-color: rgba(var(--mdl-primary-rgb), 0.24);
+  overflow: hidden;
+}
+
+.progress.mdl-progress .progress-bar {
+  background-color: var(--mdl-primary-text);
+}
+
+.progress.mdl-progress-accent {
+  background-color: rgba(var(--mdl-accent-rgb), 0.24);
+}
+
+.progress.mdl-progress-accent .progress-bar {
+  background-color: var(--mdl-accent);
+}
+
+.mdl-progress-indeterminate .progress-bar {
+  inline-size: 40%;
+  animation: mdl-indeterminate 1.4s var(--mdl-ease) infinite;
+}
+
+@keyframes mdl-indeterminate {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(350%); }
+}
+
+/* ==========================================================================
+   8. Dialogs (Modal), Alerts & Snackbar (Toast)
+   ========================================================================== */
+
+.modal-content {
+  border: 0;
+  border-radius: 2px;
+  background-color: var(--mdl-surface-elevated);
+  color: var(--mdl-text-primary);
+  box-shadow: var(--mdl-shadow-16dp);
+}
+
+.modal-header {
+  border-bottom: 0;
+  padding: 1.5rem 1.5rem 0.75rem;
+}
+
+.modal-title {
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--mdl-text-primary);
+}
+
+.modal-body {
+  padding: 0.25rem 1.5rem 1.25rem;
+  color: var(--mdl-text-secondary);
+}
+
+.modal-footer {
+  border-top: 0;
+  padding: 0.5rem 0.75rem 0.75rem;
+  gap: 0.25rem;
+}
+
+/* Material Alerts */
+.alert {
+  border: 0;
+  border-radius: 2px;
+  box-shadow: var(--mdl-shadow-2dp);
+  border-inline-start: 4px solid currentColor;
+}
+
+.alert-primary {
+  background-color: var(--mdl-alert-primary-bg);
+  color: var(--mdl-alert-primary-color);
+}
+
+.alert-accent {
+  background-color: var(--mdl-alert-accent-bg);
+  color: var(--mdl-alert-accent-color);
+}
+
+/* Material Snackbar */
+.mdl-snackbar {
+  position: fixed;
+  inset-block-end: 1.5rem;
+  inset-inline-start: 50%;
+  transform: translate(-50%, 140%);
+  min-inline-size: 288px;
+  max-inline-size: min(568px, calc(100vw - 2rem));
+  background-color: var(--mdl-snackbar-bg);
+  color: var(--mdl-snackbar-color);
+  border-radius: 2px;
+  padding-block: 0.75rem;
+  padding-inline: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  box-shadow: var(--mdl-shadow-6dp);
+  z-index: 1090;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    transform 0.25s var(--mdl-ease),
+    opacity 0.25s var(--mdl-ease),
+    visibility 0.25s var(--mdl-ease);
+}
+
+.mdl-snackbar.is-open {
+  transform: translate(-50%, 0);
+  opacity: 1;
+  visibility: visible;
+}
+
+.mdl-snackbar-action {
+  border: 0;
+  background: transparent;
+  color: var(--mdl-snackbar-action-color);
+  font-weight: 500;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.25rem 0.5rem;
+  cursor: pointer;
+}
+
+.mdl-snackbar-action:hover {
+  opacity: 0.8;
+}
+
+/* Respect Reduced Motion Preference */
+@media (prefers-reduced-motion: reduce) {
+  .mdl-ripple-wave,
+  .mdl-progress-indeterminate .progress-bar {
+    animation: none;
+  }
+
+  .btn,
+  .card,
+  .mdl-snackbar,
+  .mdl-textfield .mdl-label,
+  .mdl-textfield .mdl-bar::after,
+  .nav-tabs.mdl-tabs .nav-link::after,
+  .mdl-appbar-tabs .nav-link::after {
+    transition: none;
+  }
+}

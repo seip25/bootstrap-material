@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%233f51b5'/%3E%3Cpath d='M16 7 6 12.5 16 18l10-5.5L16 7Zm0 14.5-7.8-4.3L6 18.5 16 24l10-5.5-2.2-1.3L16 21.5Z' fill='%23fff'/%3E%3C/svg%3E">
   <meta name="description" content="Bootstrap Material: capa de tema Material Design para Bootstrap 5.3. Instalación por CDN, npm o descarga.">
   <title>Bootstrap Material — Material Design para Bootstrap 5.3</title>
 
@@ -56,7 +57,7 @@
           <a href="./components.html" class="btn btn-light">Ver componentes</a>
           <a href="https://www.npmjs.com/package/@seip/bootstrap-material" class="btn btn-flat text-white">npm</a>
         </div>
-        <p class="small mt-4 mb-0 opacity-75"><span data-version>v1.0.0</span> ·Bootstrap 5.3 · Apache-2.0 · ~26 KB CSS / ~3 KB JS minificados</p>
+        <p class="small mt-4 mb-0 opacity-75"><span data-version>v1.0.1</span> · Bootstrap 5.3 · Apache-2.0 · ~38 KB CSS / ~3 KB JS minificados</p>
       </div>
     </section>
 
@@ -96,13 +97,13 @@
         <h3 class="h5 mt-4">1. CDN (jsDelivr)</h3>
         <p>Pegá esto en el <code>&lt;head&gt;</code>:</p>
         <div class="docs-code"><pre>&lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"&gt;
-&lt;link href="https://cdn.jsdelivr.net/npm/@seip/bootstrap-material@1.0.0/dist/mdl-bootstrap.min.css" rel="stylesheet"&gt;</pre></div>
+&lt;link href="https://cdn.jsdelivr.net/npm/@seip/bootstrap-material@1.0.1/dist/mdl-bootstrap.min.css" rel="stylesheet"&gt;</pre></div>
         <p>Y esto antes de cerrar <code>&lt;/body&gt;</code>:</p>
         <div class="docs-code"><pre>&lt;script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"&gt;&lt;/script&gt;
-&lt;script src="https://cdn.jsdelivr.net/npm/@seip/bootstrap-material@1.0.0/dist/mdl-bootstrap.min.js"&gt;&lt;/script&gt;</pre></div>
+&lt;script src="https://cdn.jsdelivr.net/npm/@seip/bootstrap-material@1.0.1/dist/mdl-bootstrap.min.js"&gt;&lt;/script&gt;</pre></div>
         <p class="small text-secondary">
           Usá <code>@1</code> en lugar de <code>@1.0.0</code> para recibir siempre la última 1.x.
-          También funciona con unpkg: <code>https://unpkg.com/@seip/bootstrap-material@1.0.0/dist/mdl-bootstrap.min.css</code>
+          También funciona con unpkg: <code>https://unpkg.com/@seip/bootstrap-material@1.0.1/dist/mdl-bootstrap.min.css</code>
         </p>
 
         <h3 class="h5 mt-4">2. npm</h3>
@@ -191,7 +192,9 @@ import '@seip/bootstrap-material';        // ripple, chips, snackbar → window.
               <thead><tr><th scope="col">Clase</th><th scope="col">Descripción</th><th scope="col">Demo</th></tr></thead>
               <tbody>
                 <tr><td><code>.btn-accent</code></td><td>Botón con color accent (pink).</td><td><button class="btn btn-accent btn-sm">Accent</button></td></tr>
-                <tr><td><code>.btn-flat</code>, <code>.btn-flat-primary</code>, <code>.btn-flat-accent</code></td><td>Botón plano sin elevación.</td><td><button class="btn btn-flat btn-flat-primary btn-sm">Flat</button></td></tr>
+                <tr><td><code>.btn-tonal</code>, <code>.btn-tonal-secondary</code>, <code>.btn-tonal-accent</code></td><td>Botones tonales de énfasis medio para acciones secundarias.</td><td><button class="btn btn-tonal-secondary btn-sm">Tonal</button></td></tr>
+                <tr><td><code>.btn-outline-accent</code> (y <code>.btn-outline-*</code>)</td><td>Botones con borde Material 1px y hover translúcido.</td><td><button class="btn btn-outline-secondary btn-sm">Outline</button></td></tr>
+                <tr><td><code>.btn-flat</code>, <code>.btn-flat-primary</code>, <code>.btn-flat-secondary</code>, <code>.btn-flat-accent</code></td><td>Botón plano sin elevación.</td><td><button class="btn btn-flat btn-flat-primary btn-sm">Flat</button></td></tr>
                 <tr><td><code>.btn-fab</code>, <code>.btn-fab-mini</code>, <code>.btn-fab-plain</code></td><td>Floating Action Button circular.</td><td><button class="btn btn-accent btn-fab btn-fab-mini" aria-label="Agregar"><span class="material-icons" aria-hidden="true">add</span></button></td></tr>
                 <tr><td><code>.btn-icon</code>, <code>.btn-icon-light</code></td><td>Botón de ícono circular.</td><td><button class="btn btn-icon" aria-label="Favorito"><span class="material-icons" aria-hidden="true">favorite</span></button></td></tr>
                 <tr><td><code>.mdl-appbar</code>, <code>.mdl-appbar-tabs</code></td><td>Barra superior con color primario y sub-barra de tabs.</td><td>—</td></tr>

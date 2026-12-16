@@ -16,15 +16,15 @@ text fields con etiqueta flotante, chips, snackbar y modo claro/oscuro. Seguís 
 ```html
 <!-- <head> -->
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/@seip/bootstrap-material@1.0.0/dist/mdl-bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@seip/bootstrap-material@1.0.1/dist/mdl-bootstrap.min.css" rel="stylesheet">
 
 <!-- antes de </body> -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@seip/bootstrap-material@1.0.0/dist/mdl-bootstrap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@seip/bootstrap-material@1.0.1/dist/mdl-bootstrap.min.js"></script>
 ```
 
 Usá `@1` para recibir siempre la última 1.x. También disponible en unpkg:
-`https://unpkg.com/@seip/bootstrap-material@1.0.0/dist/mdl-bootstrap.min.css`
+`https://unpkg.com/@seip/bootstrap-material@1.0.1/dist/mdl-bootstrap.min.css`
 
 Fuentes recomendadas:
 

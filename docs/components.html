@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%233f51b5'/%3E%3Cpath d='M16 7 6 12.5 16 18l10-5.5L16 7Zm0 14.5-7.8-4.3L6 18.5 16 24l10-5.5-2.2-1.3L16 21.5Z' fill='%23fff'/%3E%3C/svg%3E">
   <title>Componentes — Bootstrap Material</title>
 
   <!-- Google Fonts: Roboto & Material Icons -->
@@ -68,13 +69,18 @@
       background-color: var(--mdl-surface);
       border-radius: 2px;
       box-shadow: var(--mdl-shadow-2dp);
-      overflow: hidden;
+      overflow: visible;
       margin-block-end: 1.5rem;
     }
 
     .mdl-showcase-stage {
       background-color: var(--mdl-surface-muted);
+      border-radius: 2px 2px 0 0;
       padding: 2.25rem 1.5rem;
+    }
+
+    .mdl-showcase > :last-child {
+      border-radius: 0 0 2px 2px;
     }
 
     .mdl-showcase-caption {
@@ -555,33 +561,69 @@
           </div>
         </div>
 
-        <!-- Raised, Flat & Icon Buttons -->
+        <!-- Raised, Secondary, Tonal, Outlined, Flat & Icon Buttons -->
         <div class="mdl-showcase">
           <div class="mdl-showcase-stage">
             <div class="row g-4 text-center">
-              <div class="col-md-4">
+              <div class="col-md-6 col-lg-4">
                 <h3 class="h6 text-secondary text-uppercase mb-3">Raised Buttons</h3>
                 <div class="d-flex flex-wrap justify-content-center gap-2">
-                  <button type="button" class="btn btn-light">Button</button>
-                  <button type="button" class="btn btn-primary">Indigo</button>
-                  <button type="button" class="btn btn-accent">Pink</button>
+                  <button type="button" class="btn btn-primary">Primary</button>
+                  <button type="button" class="btn btn-secondary">Secondary</button>
+                  <button type="button" class="btn btn-accent">Accent</button>
+                  <button type="button" class="btn btn-light">Light</button>
                   <button type="button" class="btn btn-primary" disabled>Disabled</button>
                 </div>
               </div>
 
-              <div class="col-md-4">
+              <div class="col-md-6 col-lg-4">
+                <h3 class="h6 text-secondary text-uppercase mb-3">Secondary &amp; Tonal</h3>
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                  <button type="button" class="btn btn-tonal">Tonal</button>
+                  <button type="button" class="btn btn-tonal-secondary">Tonal Sec</button>
+                  <button type="button" class="btn btn-tonal-accent">Tonal Accent</button>
+                  <button type="button" class="btn btn-tonal" disabled>Disabled</button>
+                </div>
+              </div>
+
+              <div class="col-md-6 col-lg-4">
+                <h3 class="h6 text-secondary text-uppercase mb-3">Outlined Buttons</h3>
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                  <button type="button" class="btn btn-outline-primary">Primary</button>
+                  <button type="button" class="btn btn-outline-secondary">Secondary</button>
+                  <button type="button" class="btn btn-outline-accent">Accent</button>
+                  <button type="button" class="btn btn-outline-secondary" disabled>Disabled</button>
+                </div>
+              </div>
+
+              <div class="col-md-6 col-lg-4">
                 <h3 class="h6 text-secondary text-uppercase mb-3">Flat Buttons</h3>
                 <div class="d-flex flex-wrap justify-content-center gap-2">
                   <button type="button" class="btn btn-flat">Button</button>
                   <button type="button" class="btn btn-flat btn-flat-primary">Primary</button>
+                  <button type="button" class="btn btn-flat btn-flat-secondary">Secondary</button>
                   <button type="button" class="btn btn-flat btn-flat-accent">Accent</button>
                   <button type="button" class="btn btn-flat" disabled>Disabled</button>
                 </div>
               </div>
 
-              <div class="col-md-4">
-                <h3 class="h6 text-secondary text-uppercase mb-3">Icon Buttons</h3>
-                <div class="d-flex flex-wrap justify-content-center gap-2">
+              <div class="col-md-6 col-lg-4">
+                <h3 class="h6 text-secondary text-uppercase mb-3">Semantic &amp; Sizes</h3>
+                <div class="d-flex flex-wrap justify-content-center align-items-center gap-2">
+                  <button type="button" class="btn btn-success btn-sm">Success</button>
+                  <button type="button" class="btn btn-warning btn-sm">Warning</button>
+                  <button type="button" class="btn btn-danger btn-sm">Danger</button>
+                  <button type="button" class="btn btn-info btn-sm">Info</button>
+                  <button type="button" class="btn btn-secondary btn-lg">
+                    <span class="material-icons" aria-hidden="true">tune</span>
+                    Large Sec
+                  </button>
+                </div>
+              </div>
+
+              <div class="col-md-6 col-lg-4">
+                <h3 class="h6 text-secondary text-uppercase mb-3">Icon &amp; Dropdown</h3>
+                <div class="d-flex flex-wrap justify-content-center align-items-center gap-2">
                   <button type="button" class="btn btn-icon" aria-label="Favorito" data-demo-toast="Marcado como favorito">
                     <span class="material-icons" aria-hidden="true">favorite_border</span>
                   </button>
@@ -591,11 +633,31 @@
                   <button type="button" class="btn btn-icon text-accent" aria-label="Me gusta" data-demo-toast="Te gusta este componente">
                     <span class="material-icons" aria-hidden="true">mood</span>
                   </button>
+                  <div class="dropdown">
+                    <button type="button" class="btn btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                      Acciones
+                    </button>
+                    <ul class="dropdown-menu">
+                      <li><button class="dropdown-item" type="button" data-demo-toast="Elemento duplicado"><span class="material-icons fs-6" aria-hidden="true">content_copy</span>Duplicar</button></li>
+                      <li><button class="dropdown-item" type="button" data-demo-toast="Elemento archivado"><span class="material-icons fs-6" aria-hidden="true">archive</span>Archivar</button></li>
+                      <li><hr class="dropdown-divider"></li>
+                      <li><button class="dropdown-item text-danger" type="button" data-demo-toast="Elemento eliminado"><span class="material-icons fs-6" aria-hidden="true">delete</span>Eliminar</button></li>
+                    </ul>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-          <div class="mdl-showcase-caption">Raised, Flat &amp; Icon Buttons</div>
+          <div class="mdl-showcase-caption">Raised, Secondary, Tonal, Outlined, Flat, Semantic &amp; Dropdown Buttons</div>
+          <div class="mdl-code-strip">
+            <button type="button" class="mdl-copy-btn" data-copy-target="code-secondary-btns">click to copy</button>
+            <pre><code id="code-secondary-btns">&lt;!-- Jerarquía de acciones secundarias Material --&gt;
+&lt;button type="button" class="btn btn-secondary"&gt;Secondary&lt;/button&gt;
+&lt;button type="button" class="btn btn-tonal"&gt;Tonal&lt;/button&gt;
+&lt;button type="button" class="btn btn-tonal-secondary"&gt;Tonal Secondary&lt;/button&gt;
+&lt;button type="button" class="btn btn-outline-secondary"&gt;Outlined&lt;/button&gt;
+&lt;button type="button" class="btn btn-flat btn-flat-secondary"&gt;Flat Secondary&lt;/button&gt;</code></pre>
+          </div>
         </div>
       </section>
 

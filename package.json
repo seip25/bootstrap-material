@@ -1,6 +1,6 @@
 {
   "name": "@seip/bootstrap-material",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Material Design theme layer for Bootstrap 5.3: ripple, elevations, FAB, floating-label text fields, chips, snackbar and light/dark mode. Pure CSS + tiny vanilla JS.",
   "keywords": [
     "bootstrap",

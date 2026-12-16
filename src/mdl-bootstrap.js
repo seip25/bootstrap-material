@@ -48,19 +48,33 @@
   });
 
   /**
-   * 3. Table Select-All Helper
+   * 3. Table Select-All Helper (with master indeterminate sync)
    */
   document.addEventListener('change', (event) => {
     const master = event.target.closest('[data-mdl-select-all]');
-    if (!master) return;
+    if (master) {
+      const table = master.closest('table');
+      if (!table) return;
 
-    const table = master.closest('table');
-    if (!table) return;
+      const rowCheckboxes = table.querySelectorAll('tbody input[type="checkbox"]');
+      rowCheckboxes.forEach((cb) => {
+        cb.checked = master.checked;
+      });
+      master.indeterminate = false;
+      return;
+    }
 
-    const rowCheckboxes = table.querySelectorAll('tbody input[type="checkbox"]');
-    rowCheckboxes.forEach((cb) => {
-      cb.checked = master.checked;
-    });
+    const rowCheckbox = event.target.closest('table tbody input[type="checkbox"]');
+    if (!rowCheckbox) return;
+
+    const table = rowCheckbox.closest('table');
+    const selectAll = table && table.querySelector('[data-mdl-select-all]');
+    if (!selectAll) return;
+
+    const checkboxes = Array.from(table.querySelectorAll('tbody input[type="checkbox"]'));
+    const checkedCount = checkboxes.filter((cb) => cb.checked).length;
+    selectAll.checked = checkedCount > 0 && checkedCount === checkboxes.length;
+    selectAll.indeterminate = checkedCount > 0 && checkedCount < checkboxes.length;
   });
 
   /**
